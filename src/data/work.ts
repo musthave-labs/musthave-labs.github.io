@@ -42,8 +42,16 @@ export const TOOLS: readonly Tool[] = [
   { name: 'Agent', kind: '업무 에이전트', detail: '반복 업무를 에이전트가 먼저 처리하고, 사람은 확인합니다.' },
 ];
 
-/** AX 교육·코칭으로 함께한 곳. 본인 LinkedIn 경력란에 공개한 이름만 */
-export const AX_CLIENTS: readonly string[] = ['삼성SDS', '삼성에스코어', '한화손해보험', 'IBK기업은행', '한무컨벤션'];
+/** AX 교육·코칭으로 함께한 곳. 본인이 공개하기로 한 이름만 */
+export const AX_CLIENTS: readonly string[] = [
+  '삼성SDS',
+  '삼성에스코어',
+  '두산밥캣',
+  '두산모트롤',
+  '한화손해보험',
+  'IBK기업은행',
+  '한무컨벤션',
+];
 
 export interface Build {
   readonly name: string;

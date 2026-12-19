@@ -123,3 +123,11 @@ test('홈에 경력 흐름과 참여 상업 영화·드라마가 있다', () => 
   assert.match(html, /\/portfolio\/images\/moving\.jpg/);
   assert.ok(html.indexOf('무빙') < html.indexOf('힘을내요'), '대표작이 먼저 나와야 한다');
 });
+
+test('포트폴리오 경력이 LinkedIn 기준과 같다', () => {
+  const html = read('portfolio/index.html');
+  for (const text of ['RedSceneVision', 'Executive Producer &amp; CSO', 'AX LABS', 'RD101 Studio', 'eNgine Visual Wave', 'Jul 2025']) {
+    assert.ok(html.includes(text), `${text} 이(가) 포트폴리오에 없다`);
+  }
+  assert.doesNotMatch(html, /Road101 &middot;|8년\+|8년간|Feb 2026/);
+});
