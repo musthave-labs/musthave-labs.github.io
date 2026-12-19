@@ -4,7 +4,7 @@
    밝은 초록 바탕에 어두운 띠를 섞는다. */
 :root {
   color-scheme: light;
-  --bg: #f4faf5;
+  --bg: #f5f7f4;
   --label: #10231a;
   --label-2: #4d6257;
   --label-3: #5f7368;
@@ -23,11 +23,12 @@
   --glass-shadow: 0 1px 2px rgba(16, 60, 34, 0.06), 0 12px 32px rgba(16, 90, 50, 0.12);
   --glass-shine: rgba(255, 255, 255, 0.9);
 
-  --sky-1: #bdf0cf;
-  --sky-2: #a8ead9;
-  --sky-3: #e2f7b9;
+  --sky-1: #cfeeda;
+  --sky-2: #c6eadf;
+  --sky-3: #d9efe1;
 
   --radius: 28px;
+  --inset: clamp(22px, 5vw, 60px);
   --page: 72rem;
   --measure: 42rem;
   --gutter: clamp(16px, 4.5vw, 56px);
@@ -89,13 +90,13 @@ a {
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
-  background: linear-gradient(180deg, #e9f8ee 0%, var(--bg) 60%);
+  background: linear-gradient(180deg, #edf5ef 0%, var(--bg) 60%);
 }
 .backdrop i {
   position: absolute;
   border-radius: 50%;
   filter: blur(80px);
-  opacity: 0.7;
+  opacity: 0.5;
 }
 .backdrop i:nth-child(1) {
   width: 56vmax;

@@ -202,9 +202,9 @@ const FLOATERS = ['AI Film', 'AX', 'Vibe Coding'];
   .hero {
     position: relative;
     margin-top: 14px;
-    padding: clamp(40px, 8vw, 88px) clamp(22px, 5vw, 60px) clamp(36px, 6vw, 68px);
+    padding: clamp(40px, 8vw, 88px) var(--inset) clamp(36px, 6vw, 68px);
     border-radius: clamp(26px, 4vw, 40px);
-    background: linear-gradient(160deg, #cdf4d9 0%, #aeedd8 48%, #daf7bd 100%);
+    background: linear-gradient(165deg, #e2f2e7 0%, #cbe9d7 100%);
     overflow: hidden;
     isolation: isolate;
   }
@@ -219,8 +219,9 @@ const FLOATERS = ['AI Film', 'AX', 'Vibe Coding'];
     position: absolute;
     aspect-ratio: 1;
     border-radius: 50%;
-    background: radial-gradient(circle at 32% 28%, #ffffff 0%, #f2fff6 30%, #bfeccf 72%, #93d8ae 100%);
-    box-shadow: 0 30px 60px rgba(20, 110, 60, 0.18);
+    background: radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.16) 72%);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    box-shadow: 0 24px 48px rgba(20, 90, 55, 0.08);
   }
   .o1 {
     width: clamp(110px, 22vw, 270px);
@@ -340,7 +341,7 @@ const FLOATERS = ['AI Film', 'AX', 'Vibe Coding'];
   .split {
     display: grid;
     gap: 22px;
-    padding: 0 clamp(6px, 2vw, 24px);
+    padding: 0 var(--inset);
   }
   @media (min-width: 56rem) {
     .split {
@@ -352,7 +353,7 @@ const FLOATERS = ['AI Film', 'AX', 'Vibe Coding'];
 
   /* 소개: 사진과 글의 윗선·아랫선을 맞춘다 */
   .about {
-    padding: 0 clamp(6px, 2vw, 24px);
+    padding: 0 var(--inset);
   }
   .about-body {
     display: grid;
@@ -504,11 +505,11 @@ const FLOATERS = ['AI Film', 'AX', 'Vibe Coding'];
   }
 
   .band {
-    padding: clamp(36px, 6vw, 72px) clamp(22px, 5vw, 60px);
+    padding: clamp(36px, 6vw, 72px) var(--inset);
     border-radius: clamp(26px, 4vw, 40px);
   }
   .band.mint {
-    background: linear-gradient(160deg, #daf7bd 0%, #b9f0d2 100%);
+    background: linear-gradient(165deg, #e2f2e7 0%, #cbe9d7 100%);
   }
   .lead {
     max-width: 34rem;
@@ -525,11 +526,11 @@ const FLOATERS = ['AI Film', 'AX', 'Vibe Coding'];
     overflow: hidden;
   }
   .track {
-    margin: clamp(26px, 4vw, 40px) calc(clamp(22px, 5vw, 60px) * -1) 0;
-    padding: 6px clamp(22px, 5vw, 60px) 18px;
+    margin: clamp(26px, 4vw, 40px) calc(var(--inset) * -1) 0;
+    padding: 6px var(--inset) 18px;
     overflow-x: auto;
     scroll-snap-type: x proximity;
-    scroll-padding-inline: clamp(22px, 5vw, 60px);
+    scroll-padding-inline: var(--inset);
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
   }
@@ -627,8 +628,8 @@ const FLOATERS = ['AI Film', 'AX', 'Vibe Coding'];
   }
   .posters {
     margin-inline: calc(var(--gutter) * -1);
-    padding-inline: calc(var(--gutter) + clamp(6px, 2vw, 24px));
-    scroll-padding-inline: calc(var(--gutter) + clamp(6px, 2vw, 24px));
+    padding-inline: calc(var(--gutter) + var(--inset));
+    scroll-padding-inline: calc(var(--gutter) + var(--inset));
   }
   .reel {
     display: grid;
@@ -666,7 +667,7 @@ const FLOATERS = ['AI Film', 'AX', 'Vibe Coding'];
     font-size: 0.75rem;
   }
   .more.pad {
-    padding: 0 clamp(6px, 2vw, 24px);
+    padding: 0 var(--inset);
   }
 
   /* 최근 활동: 줄 목록 */
