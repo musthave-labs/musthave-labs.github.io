@@ -49,6 +49,8 @@ const FLOATERS = ['AI Film', 'AX', 'Vibe Coding'];
         </div>
         <p class="who">
           <strong>{SITE.owner}</strong>
+          <span class="job">{SITE.job}</span>
+          <span>{SITE.affiliation}</span>
           <span>{SITE.school}</span>
         </p>
       </div>
@@ -387,11 +389,30 @@ const FLOATERS = ['AI Film', 'AX', 'Vibe Coding'];
   .who span {
     color: var(--label-3);
   }
+  .who .job {
+    margin: 2px 0 6px;
+    color: var(--label);
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
   @media (min-width: 56rem) {
     .about-body {
       grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
       gap: 48px;
       align-items: stretch;
+    }
+    /* 사진이 글 높이를 따라 늘어나 아랫선이 항상 맞는다 */
+    .portrait {
+      position: relative;
+      min-height: 100%;
+      aspect-ratio: 4 / 5;
+    }
+    .portrait img {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      aspect-ratio: auto;
     }
     .about .story {
       font-size: clamp(1.25rem, 2vw, 1.5rem);

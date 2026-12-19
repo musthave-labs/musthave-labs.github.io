@@ -3,6 +3,8 @@ const EMAIL = '2neoyoung@gmail.com';
 export const SITE = {
   name: 'musthave.labs',
   owner: 'Ellen · 최인영',
+  job: 'AI 콘텐츠 프로듀서 · 기업 AX 컨설턴트',
+  affiliation: 'RedSceneVision Executive Producer & CSO · AX LABS 코치',
   school: '고려대학교 미디어대학원 석사생 · 제65대 원우회장',
   role: 'Producer & Studio Strategist',
   intro: 'AI로 콘텐츠를 만들고, 기업이 AI로 일하게 돕습니다.',
