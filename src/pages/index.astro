@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site';
+import { getVisibleResources } from '../lib/resources';
+
+const [latest] = await getVisibleResources();
+---
+
+<Base title={`${SITE.name} — ${SITE.intro}`} description={SITE.intro}>
+  <section class="hero">
+    <h1>{SITE.intro}</h1>
+    <div class="links">
+      {latest && <a class="btn primary" href={`/r/${latest.id}`}>최신 자료 보기</a>}
+      <a class="btn" href={SITE.portfolioPath}>포트폴리오</a>
+      <a class="btn" href="/contact">연락하기</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-top: 12vh;
+  }
+  h1 {
+    margin: 0 0 36px;
+    font-size: clamp(30px, 8vw, 46px);
+    line-height: 1.25;
+    letter-spacing: -0.03em;
+    font-weight: 800;
+  }
+  .links {
+    display: grid;
+    gap: 12px;
+    max-width: 26rem;
+  }
+</style>

@@ -1,0 +1,190 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getVisibleResources, type Resource } from '../../lib/resources';
+import { SITE } from '../../site';
+
+export async function getStaticPaths() {
+  const entries = await getVisibleResources();
+  return entries.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+interface Props {
+  entry: Resource;
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, summary, draft, cover } = entry.data;
+---
+
+<Base title={title} description={summary} image={cover} noindex={draft}>
+  <article class="resource">
+    {draft && <p class="draft-flag">미리보기 — 아직 공개 전인 초안이에요.</p>}
+    <h1>{title}</h1>
+    <Content />
+    <p class="outro">
+      <a href={SITE.instagram} rel="noopener">@2neoyoung 인스타그램으로 돌아가기</a>
+    </p>
+  </article>
+</Base>
+
+<script>
+  // 코드 블록마다 복사 버튼을 붙인다. DM 링크는 폰으로 여니, 길게 눌러 선택하지 않아도 되게 한다.
+  const COPIED_MS = 1600;
+
+  async function copyText(text: string): Promise<boolean> {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function attachCopyButton(pre: HTMLPreElement): void {
+    const wrap = document.createElement('div');
+    wrap.className = 'code-wrap';
+    pre.replaceWith(wrap);
+
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'copy-btn';
+    button.textContent = '복사';
+    button.addEventListener('click', async () => {
+      const ok = await copyText(pre.innerText.trimEnd());
+      button.textContent = ok ? '복사됨' : '길게 눌러 복사해 주세요';
+      button.dataset.state = ok ? 'done' : 'fail';
+      window.setTimeout(() => {
+        button.textContent = '복사';
+        delete button.dataset.state;
+      }, COPIED_MS);
+    });
+
+    wrap.append(pre, button);
+  }
+
+  document.querySelectorAll<HTMLPreElement>('.resource pre').forEach(attachCopyButton);
+</script>
+
+<style is:global>
+  .resource h1 {
+    margin: 24px 0 20px;
+    font-size: clamp(24px, 6.4vw, 34px);
+    line-height: 1.3;
+    letter-spacing: -0.03em;
+  }
+  .resource h2 {
+    margin: 48px 0 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    font-size: 21px;
+    letter-spacing: -0.02em;
+  }
+  .resource h3 {
+    margin: 32px 0 8px;
+    font-size: 17px;
+    color: var(--ink-soft);
+  }
+  .resource p,
+  .resource ul,
+  .resource ol {
+    margin: 0 0 14px;
+  }
+  .resource ul,
+  .resource ol {
+    padding-left: 1.2em;
+  }
+  .resource li + li {
+    margin-top: 4px;
+  }
+  .resource blockquote {
+    margin: 0 0 24px;
+    padding: 16px 18px;
+    border-radius: var(--radius);
+    background: var(--card);
+    border: 1px solid var(--line);
+  }
+  .resource blockquote p:last-child {
+    margin: 0;
+  }
+  .resource :not(pre) > code {
+    padding: 2px 6px;
+    border-radius: 6px;
+    background: var(--code-bg);
+    font-size: 0.92em;
+  }
+  .resource .code-wrap {
+    position: relative;
+    margin: 10px 0 18px;
+  }
+  .resource pre {
+    margin: 0;
+    padding: 16px 16px 58px;
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: var(--code-bg) !important;
+    font-size: 15px;
+    line-height: 1.65;
+    font-family: inherit;
+    white-space: pre-wrap;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .resource pre code {
+    font-family: inherit;
+  }
+  .resource .copy-btn {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    min-height: 40px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--ink);
+    color: var(--paper);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 650;
+    cursor: pointer;
+  }
+  .resource .copy-btn[data-state='done'] {
+    background: var(--accent);
+  }
+  .resource table {
+    display: block;
+    width: 100%;
+    margin: 0 0 16px;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+  .resource th,
+  .resource td {
+    min-width: 7.5em;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+  .resource th {
+    background: var(--card);
+  }
+  .resource hr {
+    margin: 40px 0 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+  }
+  .resource .draft-flag {
+    margin: 12px 0 0;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #fff4d6;
+    font-size: 14px;
+  }
+  .resource .outro {
+    margin-top: 48px;
+    font-size: 15px;
+  }
+</style>

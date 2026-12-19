@@ -1,0 +1,11 @@
+# Local Netlify folder
+.netlify
+node_modules
+dist
+.astro
+.gstack
+.claude
+public/portfolio/game-intro/game-intro.mp4
+public/portfolio/game-intro/make_video.py
+review-2026-11/
+review-2026-11-editorial/
