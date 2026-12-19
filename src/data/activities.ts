@@ -17,6 +17,6 @@ export const ACTIVITIES: readonly Activity[] = [
     when: '2026.11',
     kind: '연사',
     title: 'AI CONTENTS SUMMIT 2026',
-    detail: '「같은 AI 도구를 쓰는데 왜 결과물은 달라질까」 세션 발표 · 서울 섬유센터',
+    detail: '「같은 AI, 다른 영화: AI 영화 제작 관리와 시스템」 세션 발표 · 서울 섬유센터',
   },
 ];

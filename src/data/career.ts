@@ -5,37 +5,43 @@ export interface Stage {
   readonly points: readonly string[];
 }
 
-/** 홈 "경력" 축. 기존 포트폴리오(/portfolio/#career)에 공개한 내용만 간추림. 오래된 순 */
+/** 홈 "경력" 축. 본인 LinkedIn 경력란 기준으로 간추림. 오래된 순. 금액은 싣지 않는다 */
 export const STAGES: readonly Stage[] = [
   {
     when: '2017 — 2018',
     place: 'Dream On Agency',
     role: 'Visual Effects Artist',
-    points: ['TVCF 광고 CG 이펙트 · 합성 · 모션 그래픽'],
+    points: ['TV 광고 · 브랜드 영상 VFX · 모션그래픽'],
   },
   {
     when: '2018 — 2021',
-    place: 'Road101',
-    role: 'VFX Coordinator',
-    points: ['〈철인왕후〉 〈콜〉 〈강철비2〉', '일정 재수립 · 예산 추적 · 내부 프로세스 구축'],
+    place: 'RD101 Studio',
+    role: 'VFX Project Manager',
+    points: ['영화 · 드라마 VFX 일정 · 샷 · 납품 관리', '〈철인왕후〉 〈콜〉 〈강철비2〉'],
   },
   {
     when: '2021 — 2023',
-    place: 'eNgine visual wave',
+    place: 'eNgine Visual Wave',
     role: 'VFX Producer',
-    points: ['〈무빙〉 단독 VFX 프로듀서 — 7,000+ 샷, 벤더 80여 곳', '〈콘크리트 유토피아〉 메인 PM · 〈지옥〉'],
+    points: ['〈무빙〉 7,000+ 샷 · 협력사 80여 곳 총괄', '〈콘크리트 유토피아〉 메인 PM — 27개 스튜디오 조율', '〈지옥〉 〈경성크리처〉'],
   },
   {
-    when: '2023 — 2026',
+    when: '2023 — 2025',
     place: 'GIANTSTEP',
     role: 'VFX AI Producer · Team Lead',
-    points: ['전사 AX 리드 — 프로덕션 전 장르 AI 도입', '〈좀비버스 2〉 〈나는 생존자다〉 · 7인 프로덕션 팀 운영'],
+    points: ['전사 프로덕션 AX 전략 수립 · 실행', '사내 영상 검색 시스템 ‘몽탕’ 기획 · 개발', '〈중증외상센터〉 〈좀비버스 2〉 〈나는 생존자다〉'],
   },
   {
-    when: 'Now',
-    place: 'AI Content · AX',
-    role: 'Producer & Studio Strategist',
-    points: ['AI 장편 〈스카이잭〉 프로듀싱', '스튜디오 전략 · 기업 AX 코칭'],
+    when: '2026 — Now',
+    place: 'AX LABS',
+    role: 'AI Transformation Coach',
+    points: ['임원 · 리더 대상 생성형 AI 실습 · 현장 코칭', 'Claude Code 기반 AI 에이전트 구축 교육'],
+  },
+  {
+    when: '2026 — Now',
+    place: 'RedSceneVision',
+    role: 'Executive Producer & CSO',
+    points: ['AI 장편 〈스카이잭〉 기획 · 제작 · 사업화 총괄', '영화진흥위원회 AI 기반 영화 제작지원 선정작', '관객이 선택하는 인터랙티브 극장 상영 기획'],
   },
 ];
 
@@ -57,7 +63,7 @@ export const WORKS: readonly Work[] = [
   { title: '좀비버스 2', meta: 'Netflix · 예능 · 2024', poster: poster('zombieverse2.jpg') },
   { title: '나는 생존자다', meta: 'Netflix · 다큐 · 2024', poster: poster('survivor.jpg') },
   { title: '히든페이스', meta: '영화 · 2024', poster: poster('hiddenface.jpg') },
-  { title: 'Hi5', meta: '영화 · 2024', poster: poster('hi5.jpg') },
+  { title: '하이파이브', meta: '영화 · 2024', poster: poster('hi5.jpg') },
   { title: '철인왕후', meta: '드라마 · 2020', poster: poster('chulwang.jpg') },
   { title: '콜', meta: 'Netflix · 영화 · 2020', poster: poster('col.jpg') },
   { title: '힘을내요, 미스터 리', meta: '영화 · 2019', poster: poster('misteri.jpg') },

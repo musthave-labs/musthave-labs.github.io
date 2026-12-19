@@ -24,10 +24,26 @@ export interface Shift {
 
 /** 홈 "AX" As Is → To Be 대비 */
 export const SHIFTS: readonly Shift[] = [
-  { asIs: '사람이 매번 손으로 반복하는 일', toBe: 'AI가 먼저 처리하고 사람은 확인하는 흐름' },
-  { asIs: '담당자마다 달라지는 결과물', toBe: '누가 해도 같은 품질이 나오는 기준' },
+  { asIs: '사람이 매번 손으로 반복하는 일', toBe: '에이전트가 먼저 처리하고 사람은 확인만' },
+  { asIs: '회의가 끝나면 흩어지는 메모', toBe: '기록되고 쌓여서 낱말 하나로 찾는 회의록' },
   { asIs: '써 보다 만 AI 도구', toBe: '업무에 붙어 매일 돌아가는 시스템' },
 ];
+
+export interface Tool {
+  readonly name: string;
+  readonly kind: string;
+  readonly detail: string;
+}
+
+/** 직접 만들어 현장에서 쓰는 도구. 회사 이름·내부 화면은 싣지 않는다 */
+export const TOOLS: readonly Tool[] = [
+  { name: 'A노트', kind: '회의 노트', detail: '녹음하고, 회의록 초안을 만들고, 쌓인 회의를 낱말 하나로 찾습니다.' },
+  { name: '그룹웨어', kind: '사내 포털', detail: '프로젝트 · 업무 · 주간 보고를 한 화면에서 굴립니다.' },
+  { name: 'Agent', kind: '업무 에이전트', detail: '반복 업무를 에이전트가 먼저 처리하고, 사람은 확인합니다.' },
+];
+
+/** AX 교육·코칭으로 함께한 곳. 본인 LinkedIn 경력란에 공개한 이름만 */
+export const AX_CLIENTS: readonly string[] = ['삼성SDS', '삼성에스코어', '한화손해보험', 'IBK기업은행', '한무컨벤션'];
 
 export interface Build {
   readonly name: string;

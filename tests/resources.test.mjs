@@ -92,8 +92,12 @@ test('홈에 스카이잭 트레일러가 유튜브 링크로 들어 있다 (자
   assert.doesNotMatch(html, /<iframe/);
 });
 
-test('홈의 AX 소개는 As Is → To Be 구조다', () => {
+test('홈의 AX 소개는 에이전트화 · As Is → To Be 구조이고 A노트·그룹웨어를 소개한다', () => {
   const html = read('index.html');
+  assert.match(html, /에이전트화/);
+  assert.match(html, /A노트/);
+  assert.match(html, /그룹웨어/);
+  assert.doesNotMatch(html, /MCA/);
   assert.match(html, /AS IS/);
   assert.match(html, /TO BE/);
 });
@@ -113,7 +117,7 @@ test('글꼴은 프리텐다드를 사이트에서 직접 내려준다', () => {
 
 test('홈에 경력 흐름과 참여 상업 영화·드라마가 있다', () => {
   const html = read('index.html');
-  for (const name of ['GIANTSTEP', 'eNgine visual wave', 'Road101', '무빙', '중증외상센터', '콘크리트 유토피아']) {
+  for (const name of ['GIANTSTEP', 'eNgine Visual Wave', 'RD101 Studio', 'RedSceneVision', 'AX LABS', '무빙', '중증외상센터', '콘크리트 유토피아']) {
     assert.ok(html.includes(name), `${name} 이(가) 홈에 없다`);
   }
   assert.match(html, /\/portfolio\/images\/moving\.jpg/);
