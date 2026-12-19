@@ -36,20 +36,22 @@ const FLOATERS = ['AI Film', 'AX', 'Vibe Coding'];
     </div>
   </section>
 
-  <section class="split" aria-labelledby="about">
-    <div>
-      <p class="label">About</p>
-      <h2 id="about" class="sr-only">소개</h2>
+  <section class="about" aria-labelledby="about">
+    <p class="label">About</p>
+    <h2 id="about" class="sr-only">소개</h2>
+    <div class="about-body">
       <figure class="portrait">
         <img src="/images/ellen-profile.jpg" alt="최인영 프로필 사진" width="619" height="1100" loading="lazy" decoding="async" />
-        <figcaption>
+      </figure>
+      <div class="about-text">
+        <div class="story">
+          {SITE.about.map((line) => <p>{line}</p>)}
+        </div>
+        <p class="who">
           <strong>{SITE.owner}</strong>
           <span>{SITE.school}</span>
-        </figcaption>
-      </figure>
-    </div>
-    <div class="story">
-      {SITE.about.map((line) => <p>{line}</p>)}
+        </p>
+      </div>
     </div>
   </section>
 
@@ -346,11 +348,17 @@ const FLOATERS = ['AI Film', 'AX', 'Vibe Coding'];
     }
   }
 
-  .portrait {
+  /* 소개: 사진과 글의 윗선·아랫선을 맞춘다 */
+  .about {
+    padding: 0 clamp(6px, 2vw, 24px);
+  }
+  .about-body {
     display: grid;
-    gap: 14px;
-    max-width: 300px;
-    margin: 18px 0 0;
+    gap: 24px;
+    margin-top: 18px;
+  }
+  .portrait {
+    margin: 0;
   }
   .portrait img {
     display: block;
@@ -362,14 +370,33 @@ const FLOATERS = ['AI Film', 'AX', 'Vibe Coding'];
     border-radius: var(--radius);
     background: var(--tint);
   }
-  .portrait figcaption {
+  .about-text {
+    display: grid;
+    gap: 28px;
+    align-content: space-between;
+  }
+  .who {
     display: grid;
     gap: 2px;
-    font-size: 0.875rem;
+    margin: 0;
+    padding-top: 18px;
+    border-top: 1px solid var(--separator);
+    font-size: 0.9375rem;
     line-height: 1.45;
   }
-  .portrait figcaption span {
+  .who span {
     color: var(--label-3);
+  }
+  @media (min-width: 56rem) {
+    .about-body {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+      gap: 48px;
+      align-items: stretch;
+    }
+    .about .story {
+      font-size: clamp(1.25rem, 2vw, 1.5rem);
+      margin-top: -0.3em;
+    }
   }
 
   .story {
