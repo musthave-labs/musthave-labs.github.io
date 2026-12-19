@@ -84,3 +84,29 @@ test('포트폴리오 강의 내역에 서밋 연사와 AX 코칭이 들어 있�
   assert.match(html, /AI CONTENTS SUMMIT 2026/);
   assert.match(html, /AX LABS/);
 });
+
+test('홈에 스카이잭 트레일러가 유튜브 링크로 들어 있다 (자동 재생·임베드 없음)', () => {
+  const html = read('index.html');
+  assert.match(html, /youtube\.com\/watch\?v=9j7Kf3CxiIw/);
+  assert.match(html, /스카이잭/);
+  assert.doesNotMatch(html, /<iframe/);
+});
+
+test('홈의 AX 소개는 As Is → To Be 구조다', () => {
+  const html = read('index.html');
+  assert.match(html, /AS IS/);
+  assert.match(html, /TO BE/);
+});
+
+test('홈 바이브코딩은 치킨집 앱만 소개한다', () => {
+  const html = read('index.html');
+  assert.match(html, /치킨집/);
+  assert.doesNotMatch(html, /Brand Content Studio/);
+});
+
+test('글꼴은 프리텐다드를 사이트에서 직접 내려준다', () => {
+  const css = readdirSync(join(dist, '_astro')).filter((f) => f.endsWith('.css'));
+  const all = css.map((f) => readFileSync(join(dist, '_astro', f), 'utf8')).join('\n');
+  assert.match(all, /Pretendard Variable/);
+  assert.doesNotMatch(all, /cdn\.jsdelivr|fonts\.googleapis/);
+});

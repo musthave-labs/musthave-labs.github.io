@@ -31,7 +31,7 @@
   --page: 72rem;
   --measure: 42rem;
   --gutter: clamp(16px, 4.5vw, 56px);
-  --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Apple SD Gothic Neo', 'Pretendard', 'Noto Sans KR',
+  --font: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR',
     'Segoe UI', system-ui, sans-serif;
 }
 
@@ -60,8 +60,9 @@ body {
   background: var(--bg);
   color: var(--label);
   font-family: var(--font);
-  font-size: 1.0625rem;
+  font-size: 1rem;
   line-height: 1.65;
+  font-feature-settings: 'ss06', 'case';
   word-break: keep-all;
   overflow-wrap: anywhere;
   overflow-x: clip;
@@ -169,7 +170,7 @@ a {
 .site-header .brand {
   color: var(--label);
   font-weight: 700;
-  font-size: 1.0625rem;
+  font-size: 1rem;
   letter-spacing: -0.02em;
   text-decoration: none;
   min-height: 44px;
@@ -237,22 +238,28 @@ main {
 /* 큰 글씨 공통 */
 .display {
   margin: 0;
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  line-height: 1.16;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.22;
   text-wrap: balance;
 }
 .label {
   margin: 0 0 18px;
   display: inline-flex;
   align-items: center;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: var(--tint);
+  gap: 8px;
   color: var(--link);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.01em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.label::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
 }
 .arrow-link {
   display: inline-flex;
@@ -279,12 +286,12 @@ main {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 50px;
-  padding: 10px 24px;
+  min-height: 46px;
+  padding: 8px 20px;
   border-radius: 999px;
   color: var(--label);
   font: inherit;
-  font-size: 1rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   letter-spacing: -0.01em;
   white-space: nowrap;
