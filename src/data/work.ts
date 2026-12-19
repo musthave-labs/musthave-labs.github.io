@@ -12,7 +12,7 @@ export const FEATURED_FILM: Film = {
   title: '스카이잭',
   kind: '인터랙티브 장편 AI 영화',
   role: '총괄 프로듀싱',
-  detail: 'IN:Cinema 〈스카이잭〉 공식 트레일러 · RedScene Vision',
+  detail: 'IN:Cinema 〈스카이잭〉 공식 트레일러',
   url: 'https://www.youtube.com/watch?v=9j7Kf3CxiIw',
   poster: 'https://i.ytimg.com/vi/9j7Kf3CxiIw/maxresdefault.jpg',
 };
@@ -25,7 +25,7 @@ export interface Shift {
 /** 홈 "AX" As Is → To Be 대비 */
 export const SHIFTS: readonly Shift[] = [
   { asIs: '사람이 매번 손으로 반복하는 일', toBe: '에이전트가 먼저 처리하고 사람은 확인만' },
-  { asIs: '회의가 끝나면 흩어지는 메모', toBe: '기록되고 쌓여서 낱말 하나로 찾는 회의록' },
+  { asIs: '회의가 끝나면 흩어지는 메모', toBe: '기록되고 쌓여서 키워드 하나로 찾는 회의록' },
   { asIs: '써 보다 만 AI 도구', toBe: '업무에 붙어 매일 돌아가는 시스템' },
 ];
 
@@ -37,8 +37,8 @@ export interface Tool {
 
 /** 직접 만들어 현장에서 쓰는 도구. 회사 이름·내부 화면은 싣지 않는다 */
 export const TOOLS: readonly Tool[] = [
-  { name: 'A노트', kind: '회의 노트', detail: '녹음하고, 회의록 초안을 만들고, 쌓인 회의를 낱말 하나로 찾습니다.' },
-  { name: '그룹웨어', kind: '사내 포털', detail: '프로젝트 · 업무 · 주간 보고를 한 화면에서 굴립니다.' },
+  { name: 'A노트', kind: '회의 노트', detail: '녹음하고, 회의록 초안을 만들고, 쌓인 회의를 키워드 하나로 찾습니다.' },
+  { name: '그룹웨어', kind: '사내 포털', detail: '프로젝트 · 업무 · 주간 보고를 한 화면에서 운영합니다.' },
   { name: 'Agent', kind: '업무 에이전트', detail: '반복 업무를 에이전트가 먼저 처리하고, 사람은 확인합니다.' },
 ];
 

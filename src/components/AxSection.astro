@@ -15,7 +15,7 @@ const TALK = [
     <p class="label">AX</p>
     <h2 id="ax" class="display">업무를 <span class="hl">에이전트화</span>합니다.</h2>
     <p class="lead">
-      AX는 결국 <span class="muted">As Is</span> → <span class="hl">To Be</span> 입니다. 지금 일하는 방식을 들여다보고, 에이전트가 먼저
+      AX는 결국 <span class="muted">As Is</span> → <span class="hl">To Be</span>입니다. 지금 일하는 방식을 들여다보고, 에이전트가 먼저
       움직이는 구조로 옮겨 드립니다. 말로만 하지 않고 직접 만들어 씁니다.
     </p>
   </div>
@@ -63,21 +63,29 @@ const TALK = [
     }
   </ul>
 
-  <div class="shift" role="table" aria-label="AX 전후 비교">
-    <div class="heads" role="row">
-      <span role="columnheader">AS IS</span>
-      <i aria-hidden="true"></i>
-      <span role="columnheader" class="hl">TO BE</span>
+  <div class="shift">
+    <div class="heads" aria-hidden="true">
+      <span>AS IS</span>
+      <i></i>
+      <span class="hl">TO BE</span>
     </div>
-    {
-      SHIFTS.map((item) => (
-        <div class="pair" role="row">
-          <span class="as" role="cell">{item.asIs}</span>
-          <i class="arrow" aria-hidden="true" />
-          <span class="to" role="cell">{item.toBe}</span>
-        </div>
-      ))
-    }
+    <ul>
+      {
+        SHIFTS.map((item) => (
+          <li class="pair">
+            <span class="as">
+              <span class="side">As Is</span>
+              {item.asIs}
+            </span>
+            <i class="arrow" aria-hidden="true" />
+            <span class="to">
+              <span class="side">To Be</span>
+              {item.toBe}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 
   <div class="clients">
@@ -92,7 +100,7 @@ const TALK = [
   .ax {
     --label: #f1f7f2;
     --label-2: #a9b8ae;
-    --label-3: #74857a;
+    --label-3: #93a59a;
     --link: #7be7a3;
     padding: clamp(36px, 6vw, 72px) clamp(22px, 5vw, 60px);
     border-radius: clamp(26px, 4vw, 40px);
@@ -196,7 +204,7 @@ const TALK = [
   /* 기울인 바닥판. 그 위에 도구 카드가 떠 있다 */
   .board {
     position: relative;
-    width: min(100%, 440px);
+    width: min(78%, 440px);
     aspect-ratio: 1.25;
     border: 1px solid rgba(123, 231, 163, 0.22);
     border-radius: 34px;
@@ -355,6 +363,13 @@ const TALK = [
   }
 
   /* As Is → To Be */
+  .shift ul {
+    display: grid;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
   .shift {
     display: grid;
     gap: 12px;
@@ -394,20 +409,14 @@ const TALK = [
     color: #0b2415;
     font-weight: 600;
   }
-  .as::before,
-  .to::before {
+  .side {
     margin-right: 12px;
     font-size: 0.6875rem;
     font-weight: 600;
     letter-spacing: 0.12em;
+    text-transform: uppercase;
     white-space: nowrap;
-    opacity: 0.6;
-  }
-  .as::before {
-    content: 'AS IS';
-  }
-  .to::before {
-    content: 'TO BE';
+    opacity: 0.7;
   }
   .arrow {
     justify-self: center;
@@ -435,9 +444,13 @@ const TALK = [
     .pair + .pair {
       margin-top: 0;
     }
-    .as::before,
-    .to::before {
-      content: none;
+    .side {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
     }
     .arrow {
       position: relative;

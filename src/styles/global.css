@@ -1,7 +1,7 @@
-/* 두 층 구조 (liquid-glass.md › The two layers)
-   - 콘텐츠 층: 본문·배경. 불투명. 유리 금지
+/* 두 층 구조
+   - 콘텐츠 층: 본문·배경·카드. 불투명
    - 기능 층: 상단 바·버튼. 여기만 유리
-   어두운 바탕 하나로 간다. 초록은 선·주 버튼·라벨에만 쓴다. */
+   밝은 초록 바탕에 어두운 띠를 섞는다. */
 :root {
   color-scheme: light;
   --bg: #f4faf5;
@@ -203,6 +203,9 @@ main,
   padding-left: var(--gutter);
   padding-right: var(--gutter);
 }
+main > section + section {
+  margin-top: clamp(64px, 10vw, 120px);
+}
 main {
   padding-top: 12px;
   padding-bottom: 72px;
@@ -348,5 +351,14 @@ main {
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass {
     background: var(--surface);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

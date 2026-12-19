@@ -50,7 +50,7 @@ const FLOATERS = ['AI Film', 'AX', 'Vibe Coding'];
     <p class="label">Career</p>
     <h2 id="career" class="display">VFX 현장에서 AI 스튜디오까지.</h2>
     <p class="lead">옆으로 넘기면 시간 순서대로 이어집니다.</p>
-    <div class="track" tabindex="0" role="group" aria-label="경력 흐름. 옆으로 넘겨 보세요">
+    <div class="track" tabindex="0" role="region" aria-label="경력 흐름. 옆으로 넘겨 보세요">
       <ol class="axis">
         {
           STAGES.map((item) => (
@@ -79,7 +79,7 @@ const FLOATERS = ['AI Film', 'AX', 'Vibe Coding'];
       </div>
       <p class="lead side">VFX 프로듀서 · PM · 코디네이터로 참여한 작품입니다. 드라마, 영화, 예능, 다큐를 넘나들었습니다.</p>
     </div>
-    <div class="track posters" tabindex="0" role="group" aria-label="참여 작품. 옆으로 넘겨 보세요">
+    <div class="track posters" tabindex="0" role="region" aria-label="참여 작품. 옆으로 넘겨 보세요">
       <ul class="reel">
         {
           WORKS.map((item) => (
@@ -98,7 +98,7 @@ const FLOATERS = ['AI Film', 'AX', 'Vibe Coding'];
   <section class="split" aria-labelledby="film">
     <div>
       <p class="label">AI Content</p>
-      <h2 id="film" class="display">AI로 장편 영화를<br />만듭니다.</h2>
+      <h2 id="film" class="display">AI로 장편 영화를<br />만들고 있습니다.</h2>
     </div>
     <a class="film" href={FEATURED_FILM.url} rel="noopener" data-press>
       <span class="shot">
@@ -291,6 +291,10 @@ const FLOATERS = ['AI Film', 'AX', 'Vibe Coding'];
   .label {
     margin: 0 0 14px;
   }
+  .hero .label,
+  .band.mint .label {
+    color: #0f6b33;
+  }
   .actions {
     display: flex;
     flex-wrap: wrap;
@@ -312,9 +316,6 @@ const FLOATERS = ['AI Film', 'AX', 'Vibe Coding'];
     white-space: nowrap;
   }
 
-  :global(main > section + section) {
-    margin-top: clamp(64px, 10vw, 120px);
-  }
   /* 왼쪽 제목, 오른쪽 내용 */
   .split {
     display: grid;
@@ -416,9 +417,6 @@ const FLOATERS = ['AI Film', 'AX', 'Vibe Coding'];
     padding: clamp(36px, 6vw, 72px) clamp(22px, 5vw, 60px);
     border-radius: clamp(26px, 4vw, 40px);
   }
-  .band.dark {
-    background: #0e1712;
-  }
   .band.mint {
     background: linear-gradient(160deg, #daf7bd 0%, #b9f0d2 100%);
   }
@@ -427,12 +425,6 @@ const FLOATERS = ['AI Film', 'AX', 'Vibe Coding'];
     margin: 14px 0 0;
     color: var(--label-2);
     font-size: 0.9375rem;
-  }
-  .muted {
-    color: var(--label-3);
-  }
-  .hl {
-    color: var(--link);
   }
 
   /* 경력: 축을 따라 이어지는 유리 카드 */
@@ -450,6 +442,9 @@ const FLOATERS = ['AI Film', 'AX', 'Vibe Coding'];
     scroll-padding-inline: clamp(22px, 5vw, 60px);
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
+  }
+  .track:focus-visible {
+    outline-offset: -3px;
   }
   .track::-webkit-scrollbar {
     display: none;
