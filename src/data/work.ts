@@ -9,7 +9,7 @@ export const PRACTICES: readonly Practice[] = [
   {
     step: '01 — Produce',
     title: 'AI 장편을 프로듀싱합니다',
-    detail: 'VFX 현장 8년의 경험으로 AI 장편 제작을 기획부터 납품까지 이끕니다.',
+    detail: 'VFX 현장 10년의 경험으로 AI 장편 제작을 기획부터 납품까지 이끕니다.',
   },
   {
     step: '02 — Strategize',

@@ -34,6 +34,14 @@ const FLOATERS = ['AI Film', 'AX Coaching', 'Vibe Coding'];
     </div>
   </section>
 
+  <section class="about" aria-labelledby="about">
+    <p class="label">About</p>
+    <h2 id="about" class="sr-only">소개</h2>
+    <div class="story">
+      {SITE.about.map((line) => <p>{line}</p>)}
+    </div>
+  </section>
+
   <section class="band dark" aria-labelledby="do">
     <p class="label">What I do</p>
     <h2 id="do" class="display">만들고, 설계하고,<br />가르칩니다.</h2>
@@ -212,7 +220,7 @@ const FLOATERS = ['AI Film', 'AX Coaching', 'Vibe Coding'];
 
   h1 {
     margin-top: 22px;
-    font-size: clamp(2.125rem, 7.6vw, 4.5rem);
+    font-size: clamp(2rem, 6.6vw, 4rem);
   }
   h2 {
     margin-top: 18px;
@@ -225,11 +233,37 @@ const FLOATERS = ['AI Film', 'AX Coaching', 'Vibe Coding'];
     background: rgba(255, 255, 255, 0.7);
   }
   .tagline {
-    margin: 22px 0 0;
-    color: #23503a;
-    font-size: clamp(1rem, 2.1vw, 1.1875rem);
-    font-weight: 500;
-    line-height: 1.6;
+    margin: 14px 0 0;
+    color: #0f6b33;
+    font-size: clamp(1.5rem, 5vw, 2.75rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .story {
+    display: grid;
+    gap: 0.9em;
+    max-width: 50rem;
+    margin-top: 22px;
+    font-size: clamp(1.25rem, 3.4vw, 2rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.5;
+  }
+  .story p {
+    margin: 0;
+  }
+  .story p:not(:last-child) {
+    color: var(--label-2);
   }
   .actions {
     display: flex;

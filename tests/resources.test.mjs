@@ -31,7 +31,7 @@ const published = sources.filter((f) => !drafts.includes(f));
 
 test('홈에 소개 문구와 버튼이 있다', () => {
   const html = read('index.html');
-  assert.match(html, /<h1[^>]*>[^<]*AI로 영화를 만들고/);
+  assert.match(html, /<h1[^>]*>[^<]*AI로 콘텐츠를 만들고/);
   assert.match(html, /포트폴리오/);
   assert.match(html, /연락하기/);
 });
