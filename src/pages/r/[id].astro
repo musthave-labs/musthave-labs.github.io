@@ -18,7 +18,7 @@ const { Content } = await render(entry);
 const { title, summary, draft, cover } = entry.data;
 ---
 
-<Base title={title} description={summary} image={cover} noindex={draft}>
+<Base title={title} description={summary} image={cover} noindex={draft} scene="calm">
   <article class="resource">
     {draft && <p class="draft-flag">미리보기 — 아직 공개 전인 초안이에요.</p>}
     <h1>{title}</h1>
@@ -50,10 +50,11 @@ const { title, summary, draft, cover } = entry.data;
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'copy-btn';
+    button.dataset.press = '';
     button.textContent = '복사';
     button.addEventListener('click', async () => {
       const ok = await copyText(pre.innerText.trimEnd());
-      button.textContent = ok ? '복사됨' : '길게 눌러 복사해 주세요';
+      button.textContent = ok ? '복사됨 ✓' : '길게 눌러 복사해 주세요';
       button.dataset.state = ok ? 'done' : 'fail';
       window.setTimeout(() => {
         button.textContent = '복사';
@@ -61,30 +62,39 @@ const { title, summary, draft, cover } = entry.data;
       }, COPIED_MS);
     });
 
-    wrap.append(pre, button);
+    wrap.append(button, pre);
   }
 
   document.querySelectorAll<HTMLPreElement>('.resource pre').forEach(attachCopyButton);
 </script>
 
 <style is:global>
+  /* 본문은 콘텐츠 층: 불투명한 면 위에 둔다. 유리 없음 */
+  .resource {
+    margin-top: 14px;
+    padding: 6px 20px 28px;
+    border-radius: 28px;
+    background: var(--surface);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  }
   .resource h1 {
-    margin: 24px 0 20px;
-    font-size: clamp(24px, 6.4vw, 34px);
-    line-height: 1.3;
+    margin: 22px 0 18px;
+    font-size: clamp(1.5rem, 6.4vw, 2.125rem);
+    line-height: 1.28;
     letter-spacing: -0.03em;
+    font-weight: 700;
   }
   .resource h2 {
-    margin: 48px 0 12px;
-    padding-top: 20px;
-    border-top: 1px solid var(--line);
-    font-size: 21px;
+    margin: 44px 0 12px;
+    padding-top: 22px;
+    border-top: 1px solid var(--separator);
+    font-size: 1.375rem;
     letter-spacing: -0.02em;
   }
   .resource h3 {
     margin: 32px 0 8px;
-    font-size: 17px;
-    color: var(--ink-soft);
+    font-size: 1.0625rem;
+    color: var(--label-2);
   }
   .resource p,
   .resource ul,
@@ -101,9 +111,8 @@ const { title, summary, draft, cover } = entry.data;
   .resource blockquote {
     margin: 0 0 24px;
     padding: 16px 18px;
-    border-radius: var(--radius);
-    background: var(--card);
-    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--bg);
   }
   .resource blockquote p:last-child {
     margin: 0;
@@ -112,45 +121,54 @@ const { title, summary, draft, cover } = entry.data;
     padding: 2px 6px;
     border-radius: 6px;
     background: var(--code-bg);
-    font-size: 0.92em;
+    font-family: inherit;
+    font-size: 0.94em;
   }
   .resource .code-wrap {
     position: relative;
     margin: 10px 0 18px;
+    border-radius: 18px;
+    background: var(--code-bg);
+  }
+  /* 복사 버튼이 요청문보다 먼저 보이게 블록 맨 위에 둔다 */
+  .resource .copy-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: calc(100% - 16px);
+    min-height: 46px;
+    margin: 8px 8px 0;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+    background: var(--accent);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    color: var(--on-accent);
+    font: inherit;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .resource .copy-btn[data-state='done'] {
+    background: #1d7a3a;
   }
   .resource pre {
     margin: 0;
-    padding: 16px 16px 58px;
-    border-radius: var(--radius);
-    border: 1px solid var(--line);
-    background: var(--code-bg) !important;
-    font-size: 15px;
-    line-height: 1.65;
+    padding: 14px 16px 16px;
+    background: transparent !important;
+    color: var(--label) !important;
     font-family: inherit;
+    font-size: 0.9375rem;
+    line-height: 1.65;
     white-space: pre-wrap;
     word-break: keep-all;
     overflow-wrap: anywhere;
   }
-  .resource pre code {
+  .resource pre code,
+  .resource pre span {
     font-family: inherit;
-  }
-  .resource .copy-btn {
-    position: absolute;
-    right: 10px;
-    bottom: 10px;
-    min-height: 40px;
-    padding: 0 16px;
-    border: 0;
-    border-radius: 10px;
-    background: var(--ink);
-    color: var(--paper);
-    font: inherit;
-    font-size: 14px;
-    font-weight: 650;
-    cursor: pointer;
-  }
-  .resource .copy-btn[data-state='done'] {
-    background: var(--accent);
+    color: inherit !important;
   }
   .resource table {
     display: block;
@@ -158,33 +176,39 @@ const { title, summary, draft, cover } = entry.data;
     margin: 0 0 16px;
     overflow-x: auto;
     border-collapse: collapse;
-    font-size: 15px;
+    font-size: 0.9375rem;
   }
   .resource th,
   .resource td {
     min-width: 7.5em;
     padding: 10px 12px;
-    border: 1px solid var(--line);
+    border: 1px solid var(--separator);
     text-align: left;
     vertical-align: top;
   }
   .resource th {
-    background: var(--card);
+    background: var(--bg);
   }
   .resource hr {
     margin: 40px 0 0;
     border: 0;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--separator);
   }
   .resource .draft-flag {
-    margin: 12px 0 0;
+    margin: 16px 0 0;
     padding: 10px 14px;
-    border-radius: 10px;
+    border-radius: 12px;
     background: #fff4d6;
-    font-size: 14px;
+    color: #4a3800;
+    font-size: 0.8125rem;
   }
   .resource .outro {
-    margin-top: 48px;
-    font-size: 15px;
+    margin: 44px 0 0;
+    font-size: 0.9375rem;
+  }
+  .resource .outro a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 </style>

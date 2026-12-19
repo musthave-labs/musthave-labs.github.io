@@ -10,27 +10,33 @@ const [latest] = await getVisibleResources();
   <section class="hero">
     <h1>{SITE.intro}</h1>
     <div class="links">
-      {latest && <a class="btn primary" href={`/r/${latest.id}`}>최신 자료 보기</a>}
-      <a class="btn" href={SITE.portfolioPath}>포트폴리오</a>
-      <a class="btn" href="/contact">연락하기</a>
+      {
+        latest && (
+          <a class="btn prominent" href={`/r/${latest.id}`} data-press>
+            최신 자료 보기
+          </a>
+        )
+      }
+      <a class="btn glass" href={SITE.portfolioPath} data-press>포트폴리오</a>
+      <a class="btn glass" href="/contact" data-press>연락하기</a>
     </div>
   </section>
 </Base>
 
 <style>
   .hero {
-    padding-top: 12vh;
+    padding-top: 11vh;
   }
   h1 {
-    margin: 0 0 36px;
-    font-size: clamp(30px, 8vw, 46px);
-    line-height: 1.25;
-    letter-spacing: -0.03em;
-    font-weight: 800;
+    margin: 0 0 40px;
+    font-size: clamp(2.125rem, 9vw, 3rem);
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+    font-weight: 700;
   }
   .links {
     display: grid;
-    gap: 12px;
+    gap: 14px;
     max-width: 26rem;
   }
 </style>

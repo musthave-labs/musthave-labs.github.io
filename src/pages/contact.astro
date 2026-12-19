@@ -7,24 +7,25 @@ import { SITE } from '../site';
   <h1>연락하기</h1>
   <p>협업·강의·문의는 인스타그램 DM으로 보내주세요.</p>
   <div class="links">
-    <a class="btn primary" href={SITE.instagramDm} rel="noopener">인스타그램 DM 보내기</a>
-    <a class="btn" href={SITE.instagram} rel="noopener">@2neoyoung 프로필</a>
+    <a class="btn prominent" href={SITE.instagramDm} rel="noopener" data-press>인스타그램 DM 보내기</a>
+    <a class="btn glass" href={SITE.instagram} rel="noopener" data-press>@2neoyoung 프로필</a>
   </div>
 </Base>
 
 <style>
   h1 {
-    margin: 8vh 0 12px;
-    font-size: clamp(28px, 7vw, 38px);
+    margin: 9vh 0 12px;
+    font-size: clamp(1.75rem, 7vw, 2.125rem);
     letter-spacing: -0.03em;
+    font-weight: 700;
   }
   p {
-    margin: 0 0 28px;
-    color: var(--ink-soft);
+    margin: 0 0 30px;
+    color: var(--label-2);
   }
   .links {
     display: grid;
-    gap: 12px;
+    gap: 14px;
     max-width: 26rem;
   }
 </style>
