@@ -71,7 +71,8 @@ const { title, summary, draft, cover } = entry.data;
 <style is:global>
   /* 본문은 콘텐츠 층: 불투명한 면 위에 둔다. 유리 없음 */
   .resource {
-    margin-top: 14px;
+    max-width: var(--measure);
+    margin: 14px auto 0;
     padding: 6px 20px 28px;
     border-radius: 28px;
     background: var(--surface);

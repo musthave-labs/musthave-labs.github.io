@@ -21,8 +21,11 @@ const ogImage = image ? new URL(image, Astro.site) : undefined;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#f3f7f3" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#080d0a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0a0e0b" />
+    <meta name="color-scheme" content="dark" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
@@ -37,7 +40,7 @@ const ogImage = image ? new URL(image, Astro.site) : undefined;
     <div class:list={['backdrop', scene]} aria-hidden="true"><i></i><i></i><i></i></div>
     <header class="site-header">
       <div class="bar glass">
-        <a class="brand" href="/">{SITE.name}</a>
+        <a class="brand" href="/">musthave<b>.</b>labs</a>
         <nav aria-label="주요 메뉴">
           <a href={SITE.portfolioPath} data-press>포트폴리오</a>
           <a href="/contact" data-press>연락하기</a>
@@ -48,12 +51,14 @@ const ogImage = image ? new URL(image, Astro.site) : undefined;
       <slot />
     </main>
     <footer class="site-footer">
-      <a href={SITE.mailto}>{SITE.email}</a>
+      <span>© {SITE.name}</span>
+      <a href={SITE.mailto}>Email</a>
       <a href={SITE.instagram} rel="noopener">Instagram</a>
       <a href={SITE.linkedin} rel="noopener">LinkedIn</a>
     </footer>
     <script>
       import '../scripts/press.ts';
+      import '../scripts/reveal.ts';
     </script>
   </body>
 </html>
