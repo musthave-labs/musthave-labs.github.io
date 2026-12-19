@@ -243,7 +243,7 @@ main {
 .display {
   margin: 0;
   font-weight: 650;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
   line-height: 1.22;
   text-wrap: balance;
 }
@@ -253,10 +253,9 @@ main {
   align-items: center;
   gap: 8px;
   color: var(--link);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0.01em;
 }
 .label::before {
   content: '';
