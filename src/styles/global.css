@@ -3,36 +3,48 @@
    - 기능 층: 상단 바·버튼. 여기만 유리
    어두운 바탕 하나로 간다. 초록은 선·주 버튼·라벨에만 쓴다. */
 :root {
-  color-scheme: dark;
-  --bg: #0a0e0b;
-  --label: #eef2ec;
-  --label-2: #a3ada5;
-  --label-3: #6f7a72;
-  --surface: #131915;
-  --separator: rgba(238, 242, 236, 0.12);
-  --accent: #4ade80;
-  --accent-glow: rgba(74, 222, 128, 0.28);
-  --link: #6ee7a0;
-  --on-accent: #052012;
-  --code-bg: #1b231d;
-  --tint: rgba(74, 222, 128, 0.13);
-  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 14px 36px rgba(0, 0, 0, 0.35);
+  color-scheme: light;
+  --bg: #f4faf5;
+  --label: #10231a;
+  --label-2: #4d6257;
+  --label-3: #5f7368;
+  --surface: #ffffff;
+  --separator: rgba(16, 35, 26, 0.1);
+  --accent: #15803d;
+  --accent-glow: rgba(21, 128, 61, 0.3);
+  --link: #0f7a37;
+  --on-accent: #ffffff;
+  --code-bg: #eef5ef;
+  --tint: #d9f5e1;
+  --card-shadow: 0 1px 2px rgba(16, 60, 34, 0.05), 0 18px 44px rgba(16, 90, 50, 0.1);
 
-  --glass-fill: rgba(28, 38, 31, 0.55);
-  --glass-edge: rgba(255, 255, 255, 0.14);
-  --glass-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 34px rgba(0, 0, 0, 0.45);
-  --glass-shine: rgba(255, 255, 255, 0.2);
+  --glass-fill: rgba(255, 255, 255, 0.58);
+  --glass-edge: rgba(255, 255, 255, 0.85);
+  --glass-shadow: 0 1px 2px rgba(16, 60, 34, 0.06), 0 12px 32px rgba(16, 90, 50, 0.12);
+  --glass-shine: rgba(255, 255, 255, 0.9);
 
-  --blob-1: #0f5a32;
-  --blob-2: #0b4f4a;
-  --blob-3: #3a5210;
+  --sky-1: #bdf0cf;
+  --sky-2: #a8ead9;
+  --sky-3: #e2f7b9;
 
-  --radius: 24px;
+  --radius: 28px;
   --page: 72rem;
   --measure: 42rem;
-  --gutter: clamp(20px, 5vw, 56px);
+  --gutter: clamp(16px, 4.5vw, 56px);
   --font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Apple SD Gothic Neo', 'Pretendard', 'Noto Sans KR',
     'Segoe UI', system-ui, sans-serif;
+}
+
+/* 어두운 띠: 안쪽에서만 색을 뒤집는다 */
+.dark {
+  --label: #f1f7f2;
+  --label-2: #a9b8ae;
+  --label-3: #74857a;
+  --surface: #1a241e;
+  --separator: rgba(241, 247, 242, 0.12);
+  --link: #7be7a3;
+  --tint: rgba(123, 231, 163, 0.16);
+  color: var(--label);
 }
 
 * {
@@ -69,45 +81,44 @@ a {
   color: var(--on-accent);
 }
 
-/* 배경: 초록 빛은 콘텐츠 층에 둔다. 유리가 이 빛을 받아 비친다 */
+/* 배경: 옅은 초록 하늘. 유리가 이 빛을 받아 비친다 */
 .backdrop {
   position: fixed;
   inset: 0;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
+  background: linear-gradient(180deg, #e9f8ee 0%, var(--bg) 60%);
 }
 .backdrop i {
   position: absolute;
   border-radius: 50%;
-  filter: blur(90px);
-  opacity: 0.55;
+  filter: blur(80px);
+  opacity: 0.7;
 }
 .backdrop i:nth-child(1) {
-  width: 60vmax;
-  height: 60vmax;
-  left: -28vmax;
-  top: -30vmax;
-  background: var(--blob-1);
+  width: 56vmax;
+  height: 56vmax;
+  left: -24vmax;
+  top: -26vmax;
+  background: var(--sky-1);
 }
 .backdrop i:nth-child(2) {
-  width: 46vmax;
-  height: 46vmax;
-  right: -24vmax;
-  top: 10vmax;
-  background: var(--blob-2);
-  opacity: 0.4;
-}
-.backdrop i:nth-child(3) {
   width: 44vmax;
   height: 44vmax;
-  left: 20vmax;
-  bottom: -34vmax;
-  background: var(--blob-3);
-  opacity: 0.3;
+  right: -20vmax;
+  top: 6vmax;
+  background: var(--sky-2);
+}
+.backdrop i:nth-child(3) {
+  width: 40vmax;
+  height: 40vmax;
+  left: 24vmax;
+  bottom: -30vmax;
+  background: var(--sky-3);
 }
 .backdrop.calm i {
-  opacity: 0.25;
+  opacity: 0.35;
 }
 .backdrop.calm i:nth-child(3) {
   display: none;
@@ -227,17 +238,21 @@ main {
 .display {
   margin: 0;
   font-weight: 700;
-  letter-spacing: -0.045em;
-  line-height: 1.14;
+  letter-spacing: -0.04em;
+  line-height: 1.16;
   text-wrap: balance;
 }
 .label {
   margin: 0 0 18px;
-  color: var(--accent);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--link);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
 }
 .arrow-link {
   display: inline-flex;
@@ -283,8 +298,8 @@ main {
 /* 주 동작은 글자가 아니라 배경에 색을 준다 (liquid-glass.md › Color on glass) */
 .btn.prominent {
   background: var(--accent);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  box-shadow: 0 8px 26px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 22px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.4);
   color: var(--on-accent);
 }
 [data-press] {
@@ -310,8 +325,8 @@ main {
 }
 @media (prefers-contrast: more) {
   :root {
-    --label-2: #d5dbd6;
-    --label-3: #b4bdb6;
+    --label-2: #2b3d33;
+    --label-3: #44574c;
   }
   .glass {
     background: var(--surface);

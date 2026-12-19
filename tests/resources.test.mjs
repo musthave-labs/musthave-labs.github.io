@@ -29,9 +29,9 @@ const sources = readdirSync(join(root, 'src/content/r')).filter((f) => f.endsWit
 const drafts = sources.filter((f) => /^draft:\s*true\s*$/m.test(frontmatter(f)));
 const published = sources.filter((f) => !drafts.includes(f));
 
-test('홈에 muse 가 정한 소개와 버튼이 있다', () => {
+test('홈에 소개 문구와 버튼이 있다', () => {
   const html = read('index.html');
-  assert.match(html, /AI로 일하고 고대 대학원 다니는 N잡러/);
+  assert.match(html, /<h1[^>]*>[^<]*AI로 영화를 만들고/);
   assert.match(html, /포트폴리오/);
   assert.match(html, /연락하기/);
 });

@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Wave from '../components/Wave.astro';
 import { SITE } from '../site';
 import { ACTIVITIES } from '../data/activities';
 import { BUILDS, PRACTICES } from '../data/work';
@@ -8,29 +7,34 @@ import { getVisibleResources } from '../lib/resources';
 
 const [latest] = await getVisibleResources();
 const VIBE_CODING = `${SITE.portfolioPath}#vibe-coding`;
+const FLOATERS = ['AI Film', 'AX Coaching', 'Vibe Coding'];
 ---
 
 <Base title={`${SITE.name} — ${SITE.intro}`} description={SITE.lead}>
   <section class="hero">
-    <p class="who">{SITE.owner}<span aria-hidden="true">/</span>{SITE.role}</p>
-    <h1 class="display">{SITE.intro}</h1>
-    <p class="lead">{SITE.lead}</p>
-    <div class="actions">
-      {
-        latest && (
-          <a class="btn prominent" href={`/r/${latest.id}`} data-press>
-            최신 자료 보기
-          </a>
-        )
-      }
-      <a class:list={['btn', latest ? 'glass' : 'prominent']} href={SITE.mailto} data-press>이메일 보내기</a>
-      <a class="btn glass" href={SITE.portfolioPath} data-press>포트폴리오</a>
+    <div class="sky" aria-hidden="true">
+      <i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i>
+      {FLOATERS.map((text, index) => <span class:list={['floater', 'glass', `f${index + 1}`]}>{text}</span>)}
+    </div>
+    <div class="copy">
+      <p class="label">{SITE.owner}</p>
+      <h1 class="display">{SITE.intro}</h1>
+      <p class="tagline">{SITE.tagline}</p>
+      <div class="actions">
+        {
+          latest && (
+            <a class="btn prominent" href={`/r/${latest.id}`} data-press>
+              최신 자료 보기
+            </a>
+          )
+        }
+        <a class:list={['btn', latest ? 'glass' : 'prominent']} href={SITE.mailto} data-press>이메일 보내기</a>
+        <a class="btn glass" href={SITE.portfolioPath} data-press>포트폴리오</a>
+      </div>
     </div>
   </section>
 
-  <Wave variant={1} />
-
-  <section aria-labelledby="do">
+  <section class="band dark" aria-labelledby="do">
     <p class="label">What I do</p>
     <h2 id="do" class="display">만들고, 설계하고,<br />가르칩니다.</h2>
     <ol class="practices">
@@ -46,23 +50,19 @@ const VIBE_CODING = `${SITE.portfolioPath}#vibe-coding`;
     </ol>
   </section>
 
-  <Wave variant={2} />
-
-  <section aria-labelledby="recent">
+  <section class="block" aria-labelledby="recent">
     <p class="label">Recent</p>
     <h2 id="recent" class="display">무대에 서고,<br />현장에서 코칭했습니다.</h2>
-    <ol class="rows">
+    <ol class="cards">
       {
         ACTIVITIES.map((item) => (
-          <li>
+          <li class="card">
             <span class="when">
-              <time>{item.when}</time>
               <span class="kind">{item.kind}</span>
+              <time>{item.when}</time>
             </span>
-            <span class="what">
-              <strong>{item.title}</strong>
-              <span class="note">{item.detail}</span>
-            </span>
+            <strong>{item.title}</strong>
+            <span class="note">{item.detail}</span>
           </li>
         ))
       }
@@ -70,20 +70,16 @@ const VIBE_CODING = `${SITE.portfolioPath}#vibe-coding`;
     <p class="more"><a class="arrow-link" href={SITE.portfolioPath}>경력 전체 보기 <span aria-hidden="true">→</span></a></p>
   </section>
 
-  <Wave variant={3} />
-
-  <section aria-labelledby="made">
+  <section class="block" aria-labelledby="made">
     <p class="label">Vibe coding</p>
     <h2 id="made" class="display">코드를 몰라도<br />직접 만듭니다.</h2>
-    <ul class="rows links">
+    <ul class="cards">
       {
         latest && (
           <li>
-            <a href={`/r/${latest.id}`} data-press>
-              <span class="what">
-                <strong>{latest.data.title}</strong>
-                <span class="note">{latest.data.summary}</span>
-              </span>
+            <a class="card link" href={`/r/${latest.id}`} data-press>
+              <strong>{latest.data.title}</strong>
+              <span class="note">{latest.data.summary}</span>
               <span class="go" aria-hidden="true">→</span>
             </a>
           </li>
@@ -92,11 +88,9 @@ const VIBE_CODING = `${SITE.portfolioPath}#vibe-coding`;
       {
         BUILDS.map((item) => (
           <li>
-            <a href={VIBE_CODING} data-press>
-              <span class="what">
-                <strong>{item.name}</strong>
-                <span class="note">{item.detail}</span>
-              </span>
+            <a class="card link" href={VIBE_CODING} data-press>
+              <strong>{item.name}</strong>
+              <span class="note">{item.detail}</span>
               <span class="go" aria-hidden="true">→</span>
             </a>
           </li>
@@ -105,9 +99,7 @@ const VIBE_CODING = `${SITE.portfolioPath}#vibe-coding`;
     </ul>
   </section>
 
-  <Wave variant={1} />
-
-  <section class="contact" aria-labelledby="contact">
+  <section class="band mint" aria-labelledby="contact">
     <p class="label">Contact</p>
     <h2 id="contact" class="display">같이 할 일이 있다면<br />메일 주세요.</h2>
     <a class="mail" href={SITE.mailto}>{SITE.email}</a>
@@ -120,40 +112,130 @@ const VIBE_CODING = `${SITE.portfolioPath}#vibe-coding`;
 </Base>
 
 <style>
+  /* 첫 화면: 초록 하늘 판 위에 글 */
   .hero {
-    padding-top: clamp(56px, 14vh, 150px);
+    position: relative;
+    margin-top: 14px;
+    padding: clamp(44px, 9vw, 96px) clamp(22px, 5vw, 64px) clamp(40px, 7vw, 80px);
+    border-radius: clamp(28px, 5vw, 48px);
+    background: linear-gradient(160deg, #c9f3d6 0%, #a9ecd6 48%, #d6f6b4 100%);
+    overflow: hidden;
+    isolation: isolate;
   }
-  .who {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 10px;
-    margin: 0 0 26px;
-    color: var(--label-2);
-    font-size: 0.875rem;
-    font-weight: 500;
+  .sky {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
   }
-  .who span {
-    color: var(--accent);
+  /* 부드러운 공: 빛이 왼쪽 위에서 든다 */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 28%, #ffffff 0%, #f2fff6 30%, #bfeccf 72%, #93d8ae 100%);
+    box-shadow: 0 30px 60px rgba(20, 110, 60, 0.18);
   }
+  .o1 {
+    width: clamp(120px, 24vw, 300px);
+    aspect-ratio: 1;
+    right: -4%;
+    top: -12%;
+  }
+  .o2 {
+    width: clamp(64px, 11vw, 140px);
+    aspect-ratio: 1;
+    right: 22%;
+    bottom: 10%;
+    opacity: 0.9;
+  }
+  .o3 {
+    width: clamp(36px, 6vw, 72px);
+    aspect-ratio: 1;
+    left: 46%;
+    top: 12%;
+    opacity: 0.85;
+  }
+  .floater {
+    position: absolute;
+    display: none;
+    padding: 12px 20px;
+    border-radius: 18px;
+    color: var(--label);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .f1 {
+    right: 9%;
+    top: 34%;
+    transform: rotate(-7deg);
+  }
+  .f2 {
+    right: 20%;
+    top: 52%;
+    transform: rotate(5deg);
+  }
+  .f3 {
+    right: 6%;
+    top: 68%;
+    transform: rotate(-3deg);
+  }
+  @media (min-width: 60rem) {
+    .floater {
+      display: block;
+    }
+    .copy {
+      max-width: 62%;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .orb,
+    .floater {
+      animation: drift 9s ease-in-out infinite alternate;
+    }
+    .o2,
+    .f2 {
+      animation-duration: 11s;
+      animation-delay: -3s;
+    }
+    .o3,
+    .f3 {
+      animation-duration: 7s;
+      animation-delay: -5s;
+    }
+  }
+  @keyframes drift {
+    to {
+      translate: 0 -14px;
+    }
+  }
+
   h1 {
-    max-width: 15em;
-    font-size: clamp(2.5rem, 9.2vw, 5.5rem);
+    margin-top: 22px;
+    font-size: clamp(2.125rem, 7.6vw, 4.5rem);
   }
   h2 {
-    font-size: clamp(2rem, 6.4vw, 3.5rem);
+    margin-top: 18px;
+    font-size: clamp(1.875rem, 5.8vw, 3.25rem);
   }
-  .lead {
-    max-width: 32rem;
-    margin: 28px 0 0;
-    color: var(--label-2);
-    font-size: clamp(1.0625rem, 2.2vw, 1.25rem);
+  .label {
+    margin: 0;
+  }
+  .hero .label {
+    background: rgba(255, 255, 255, 0.7);
+  }
+  .tagline {
+    margin: 22px 0 0;
+    color: #23503a;
+    font-size: clamp(1rem, 2.1vw, 1.1875rem);
+    font-weight: 500;
     line-height: 1.6;
   }
   .actions {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
-    margin-top: 36px;
+    margin-top: 32px;
   }
   .note {
     color: var(--label-2);
@@ -161,11 +243,28 @@ const VIBE_CODING = `${SITE.portfolioPath}#vibe-coding`;
     line-height: 1.55;
   }
 
+  section + section {
+    margin-top: clamp(64px, 11vw, 132px);
+  }
+  .band {
+    padding: clamp(40px, 7vw, 88px) clamp(22px, 5vw, 64px);
+    border-radius: clamp(28px, 5vw, 48px);
+  }
+  .band.dark {
+    background: #0e1712;
+  }
+  .band.mint {
+    background: linear-gradient(160deg, #d6f6b4 0%, #b6efd0 100%);
+  }
+  .band.mint .label {
+    background: rgba(255, 255, 255, 0.7);
+  }
+
   /* 하는 일: 세 칸 */
   .practices {
     display: grid;
-    gap: 36px;
-    margin: clamp(40px, 7vw, 72px) 0 0;
+    gap: 14px;
+    margin: clamp(32px, 6vw, 60px) 0 0;
     padding: 0;
     list-style: none;
   }
@@ -173,13 +272,14 @@ const VIBE_CODING = `${SITE.portfolioPath}#vibe-coding`;
     display: grid;
     gap: 10px;
     align-content: start;
-    padding-top: 18px;
-    border-top: 1px solid var(--separator);
+    padding: 24px;
+    border-radius: var(--radius);
+    background: var(--surface);
   }
   .step {
-    color: var(--label-3);
+    color: var(--link);
     font-size: 0.75rem;
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
@@ -194,103 +294,99 @@ const VIBE_CODING = `${SITE.portfolioPath}#vibe-coding`;
     font-size: 0.9375rem;
     line-height: 1.7;
   }
-  @media (min-width: 48rem) {
-    .practices {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 40px;
-    }
-  }
 
-  /* 줄 목록: 최근 활동 · 만든 것 */
-  .rows {
-    margin: clamp(32px, 6vw, 60px) 0 0;
+  /* 카드 목록 */
+  .cards {
+    display: grid;
+    gap: 14px;
+    margin: clamp(28px, 5vw, 52px) 0 0;
     padding: 0;
     list-style: none;
-    border-bottom: 1px solid var(--separator);
   }
-  .rows > li {
-    border-top: 1px solid var(--separator);
-  }
-  .rows:not(.links) > li,
-  .rows.links a {
+  .card {
+    position: relative;
     display: grid;
-    gap: 8px 32px;
-    padding: 22px 0;
+    gap: 8px;
+    align-content: start;
+    height: 100%;
+    padding: 26px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: var(--card-shadow);
+    color: var(--label);
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .card strong {
+    font-size: clamp(1.1875rem, 2.4vw, 1.4375rem);
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+  }
+  .card.link {
+    padding-right: 64px;
   }
   .when {
     display: flex;
     align-items: center;
     gap: 10px;
+    margin-bottom: 6px;
     font-size: 0.8125rem;
     font-weight: 600;
   }
   .when time {
-    color: var(--label-2);
+    color: var(--label-3);
     font-variant-numeric: tabular-nums;
   }
   .kind {
-    padding: 2px 10px;
+    padding: 3px 11px;
     border-radius: 999px;
     background: var(--tint);
     color: var(--link);
   }
-  .what {
-    display: grid;
-    gap: 4px;
-  }
-  .what strong {
-    font-size: clamp(1.125rem, 2.6vw, 1.375rem);
-    line-height: 1.35;
-    letter-spacing: -0.02em;
-  }
-  .rows.links a {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    color: var(--label);
-    text-decoration: none;
-    -webkit-tap-highlight-color: transparent;
-  }
   .go {
-    color: var(--label-3);
-    font-size: 1.25rem;
-    transition:
-      transform 0.25s ease,
-      color 0.25s ease;
+    position: absolute;
+    right: 22px;
+    top: 22px;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--tint);
+    color: var(--link);
+    transition: transform 0.25s ease;
   }
   @media (hover: hover) {
-    .rows.links a:hover .go {
-      color: var(--accent);
-      transform: translateX(6px);
+    .card.link:hover .go {
+      transform: translateX(4px);
     }
   }
   @media (min-width: 48rem) {
-    .rows:not(.links) > li {
-      grid-template-columns: 12rem minmax(0, 1fr);
-      align-items: baseline;
+    .practices {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
   .more {
     display: flex;
     justify-content: flex-end;
-    margin: 14px 0 0;
+    margin: 12px 0 0;
   }
 
-  /* 연락 */
   .mail {
     display: inline-flex;
     align-items: flex-end;
     min-height: 44px;
-    margin-top: clamp(28px, 5vw, 48px);
+    margin-top: clamp(24px, 4vw, 40px);
     padding-bottom: 4px;
     border-bottom: 2px solid var(--accent);
     color: var(--label);
     font-size: clamp(1.375rem, 5.4vw, 2.5rem);
-    font-weight: 600;
+    font-weight: 700;
     letter-spacing: -0.03em;
     line-height: 1.3;
     text-decoration: none;
-  }
-  .contact {
-    padding-bottom: clamp(24px, 6vw, 64px);
   }
 </style>

@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Wave from '../components/Wave.astro';
 import { SITE } from '../site';
 ---
 
@@ -16,7 +15,6 @@ import { SITE } from '../site';
       <a class="btn glass" href={SITE.linkedin} rel="noopener" data-press>LinkedIn ↗</a>
     </div>
   </section>
-  <Wave variant={2} />
 </Base>
 
 <script>
@@ -37,14 +35,21 @@ import { SITE } from '../site';
 
 <style>
   .contact {
-    padding-top: clamp(56px, 14vh, 150px);
+    margin-top: 14px;
+    padding: clamp(44px, 9vw, 96px) clamp(22px, 5vw, 64px);
+    border-radius: clamp(28px, 5vw, 48px);
+    background: linear-gradient(160deg, #c9f3d6 0%, #a9ecd6 48%, #d6f6b4 100%);
+  }
+  .label {
+    margin: 0 0 20px;
+    background: rgba(255, 255, 255, 0.7);
   }
   h1 {
     font-size: clamp(2rem, 7.4vw, 4.25rem);
   }
   .lead {
     margin: 24px 0 0;
-    color: var(--label-2);
+    color: #23503a;
     font-size: clamp(1.0625rem, 2.2vw, 1.25rem);
   }
   .mail {
