@@ -64,6 +64,23 @@ test('기존 포트폴리오가 /portfolio/ 로 옮겨졌다', () => {
   assert.ok(existsSync(join(dist, 'portfolio', 'images')));
 });
 
-test('연락처 페이지에 인스타 DM 링크가 있다', () => {
-  assert.match(read('contact/index.html'), /ig\.me\/m\/2neoyoung/);
+test('연락은 이메일로 받고 인스타 DM 링크는 없다', () => {
+  const contact = read('contact/index.html');
+  assert.match(contact, /href="mailto:[^"]+@[^"]+"/);
+  for (const page of ['index.html', 'contact/index.html']) {
+    assert.doesNotMatch(read(page), /ig\.me\/m\//, `${page} 에 DM 링크가 남아 있음`);
+  }
+});
+
+test('홈에 최근 활동과 LinkedIn 링크가 있다', () => {
+  const html = read('index.html');
+  assert.match(html, /AI CONTENTS SUMMIT 2026/);
+  assert.match(html, /바이브코딩 1DAY/);
+  assert.match(html, /linkedin\.com\/in\//);
+});
+
+test('포트폴리오 강의 내역에 서밋 연사와 AX 코칭이 들어 있다', () => {
+  const html = read('portfolio/index.html');
+  assert.match(html, /AI CONTENTS SUMMIT 2026/);
+  assert.match(html, /AX LABS/);
 });

@@ -48,7 +48,9 @@ const ogImage = image ? new URL(image, Astro.site) : undefined;
       <slot />
     </main>
     <footer class="site-footer">
-      <a href={SITE.instagram} rel="noopener">Instagram @2neoyoung</a>
+      <a href={SITE.mailto}>{SITE.email}</a>
+      <a href={SITE.instagram} rel="noopener">Instagram</a>
+      <a href={SITE.linkedin} rel="noopener">LinkedIn</a>
     </footer>
     <script>
       import '../scripts/press.ts';

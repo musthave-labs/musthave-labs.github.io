@@ -13,6 +13,8 @@
   --link: #0f6b33;
   --on-accent: #ffffff;
   --code-bg: #ececf0;
+  --tint: rgba(18, 120, 58, 0.1);
+  --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 32px rgba(16, 60, 34, 0.08);
 
   --glass-fill: rgba(255, 255, 255, 0.62);
   --glass-edge: rgba(255, 255, 255, 0.75);
@@ -23,7 +25,7 @@
   --blob-2: #a9e8dc;
   --blob-3: #e3f5b8;
 
-  --radius: 22px;
+  --radius: 24px;
   --measure: 42rem;
   --font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Segoe UI',
     system-ui, sans-serif;
@@ -40,6 +42,8 @@
     --accent-glow: rgba(40, 190, 100, 0.3);
     --link: #63d38a;
     --code-bg: #232327;
+    --tint: rgba(99, 211, 138, 0.14);
+    --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 12px 32px rgba(0, 0, 0, 0.35);
 
     --glass-fill: rgba(44, 44, 50, 0.6);
     --glass-edge: rgba(255, 255, 255, 0.16);
@@ -198,10 +202,15 @@ main,
 }
 main {
   padding-top: 12px;
-  padding-bottom: 64px;
+  padding-bottom: 72px;
 }
 .site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+  padding-top: 8px;
   padding-bottom: calc(36px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--separator);
   font-size: 0.8125rem;
 }
 .site-footer a {
@@ -209,6 +218,7 @@ main {
   align-items: center;
   min-height: 44px;
   color: var(--label-2);
+  text-decoration: none;
 }
 
 /* 버튼 */
@@ -216,12 +226,15 @@ main {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 56px;
-  padding: 12px 22px;
-  border-radius: var(--radius);
+  min-height: 50px;
+  padding: 10px 24px;
+  border-radius: 999px;
   color: var(--label);
   font: inherit;
+  font-size: 1rem;
   font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
