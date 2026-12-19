@@ -20,6 +20,15 @@ const [latest] = await getVisibleResources();
       <a class="btn glass" href={SITE.portfolioPath} data-press>포트폴리오</a>
       <a class="btn glass" href="/contact" data-press>연락하기</a>
     </div>
+    {
+      latest && (
+        <a class="latest" href={`/r/${latest.id}`} data-press>
+          <span class="eyebrow">최신 자료</span>
+          <strong>{latest.data.title}</strong>
+          <span class="summary">{latest.data.summary}</span>
+        </a>
+      )
+    }
   </section>
 </Base>
 
@@ -38,5 +47,34 @@ const [latest] = await getVisibleResources();
     display: grid;
     gap: 14px;
     max-width: 26rem;
+  }
+  /* 자료 카드는 콘텐츠 층: 불투명한 면 */
+  .latest {
+    display: grid;
+    gap: 6px;
+    max-width: 26rem;
+    margin-top: 28px;
+    padding: 18px 20px 20px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 10px 30px rgba(0, 0, 0, 0.08);
+    color: var(--label);
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .latest .eyebrow {
+    color: var(--label-2);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+  .latest strong {
+    font-size: 1.0625rem;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+  .latest .summary {
+    color: var(--label-2);
+    font-size: 0.9375rem;
+    line-height: 1.5;
   }
 </style>

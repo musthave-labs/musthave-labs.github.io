@@ -54,7 +54,7 @@ const { title, summary, draft, cover } = entry.data;
     button.textContent = '복사';
     button.addEventListener('click', async () => {
       const ok = await copyText(pre.innerText.trimEnd());
-      button.textContent = ok ? '복사됨 ✓' : '길게 눌러 복사해 주세요';
+      button.textContent = ok ? '복사됨' : '길게 눌러 복사';
       button.dataset.state = ok ? 'done' : 'fail';
       window.setTimeout(() => {
         button.textContent = '복사';
@@ -130,32 +130,53 @@ const { title, summary, draft, cover } = entry.data;
     border-radius: 18px;
     background: var(--code-bg);
   }
-  /* 복사 버튼이 요청문보다 먼저 보이게 블록 맨 위에 둔다 */
+  /* 복사 버튼: 블록 오른쪽 위 작은 알약. 보이는 크기는 작게, 누르는 영역은 44px */
   .resource .copy-btn {
+    position: absolute;
+    top: 0;
+    right: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: calc(100% - 16px);
-    min-height: 46px;
-    margin: 8px 8px 0;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 12px;
-    background: var(--accent);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
-    color: var(--on-accent);
+    min-width: 64px;
+    min-height: 44px;
+    padding: 0 8px;
+    border: 0;
+    background: transparent;
+    color: var(--accent);
     font: inherit;
-    font-size: 0.9375rem;
+    font-size: 0.8125rem;
     font-weight: 600;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
   }
+  .resource .copy-btn::before {
+    content: '';
+    position: absolute;
+    inset: 8px 8px 8px 8px;
+    z-index: -1;
+    border-radius: 999px;
+    background: var(--surface);
+    box-shadow: 0 0 0 1px var(--separator);
+  }
+  .resource .copy-btn {
+    isolation: isolate;
+  }
   .resource .copy-btn[data-state='done'] {
-    background: #1d7a3a;
+    color: #1d7a3a;
+  }
+  @media (prefers-color-scheme: dark) {
+    .resource .copy-btn {
+      color: #6cb2ff;
+    }
+    .resource .copy-btn[data-state='done'] {
+      color: #5fd083;
+    }
   }
   .resource pre {
     margin: 0;
-    padding: 14px 16px 16px;
+    padding: 44px 16px 16px;
     background: transparent !important;
     color: var(--label) !important;
     font-family: inherit;
