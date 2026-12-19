@@ -143,7 +143,7 @@ const { title, summary, draft, cover } = entry.data;
     padding: 0 8px;
     border: 0;
     background: transparent;
-    color: var(--accent);
+    color: var(--link);
     font: inherit;
     font-size: 0.8125rem;
     font-weight: 600;
@@ -163,16 +163,8 @@ const { title, summary, draft, cover } = entry.data;
   .resource .copy-btn {
     isolation: isolate;
   }
-  .resource .copy-btn[data-state='done'] {
-    color: #1d7a3a;
-  }
-  @media (prefers-color-scheme: dark) {
-    .resource .copy-btn {
-      color: #6cb2ff;
-    }
-    .resource .copy-btn[data-state='done'] {
-      color: #5fd083;
-    }
+  .resource .copy-btn[data-state='done']::before {
+    box-shadow: 0 0 0 1.5px var(--link);
   }
   .resource pre {
     margin: 0;
