@@ -131,3 +131,13 @@ test('포트폴리오 경력이 LinkedIn 기준과 같다', () => {
   }
   assert.doesNotMatch(html, /Road101 &middot;|8년\+|8년간|Feb 2026/);
 });
+
+test('프로필·서밋 사진과 원우회장이 홈에 나온다', () => {
+  const home = read('index.html');
+  for (const file of ['images/ellen-profile.jpg', 'images/summit-2026-1.jpg', 'images/summit-2026-2.jpg']) {
+    assert.ok(home.includes(`/${file}`), `${file} 이(가) 홈에 없다`);
+    assert.ok(existsSync(join(dist, file)), `${file} 파일이 없다`);
+  }
+  assert.match(home, /제65대 원우회장/);
+  assert.match(read('portfolio/index.html'), /제65대 원우회장/);
+});

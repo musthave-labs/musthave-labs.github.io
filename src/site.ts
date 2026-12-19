@@ -3,6 +3,7 @@ const EMAIL = '2neoyoung@gmail.com';
 export const SITE = {
   name: 'musthave.labs',
   owner: 'Ellen · 최인영',
+  school: '고려대학교 석사과정 · 제65대 원우회장',
   role: 'Producer & Studio Strategist',
   intro: 'AI로 콘텐츠를 만들고, 기업이 AI로 일하게 돕습니다.',
   tagline: '시스템을 설계해 드립니다.',

@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { SITE } from '../site';
-import { ACTIVITIES } from '../data/activities';
+import { ACTIVITIES, SUMMIT_PHOTOS } from '../data/activities';
 import AxSection from '../components/AxSection.astro';
 import { BUILDS, FEATURED_FILM } from '../data/work';
 import { STAGES, WORKS } from '../data/career';
@@ -40,6 +40,13 @@ const FLOATERS = ['AI Film', 'AX', 'Vibe Coding'];
     <div>
       <p class="label">About</p>
       <h2 id="about" class="sr-only">소개</h2>
+      <figure class="portrait">
+        <img src="/images/ellen-profile.jpg" alt="최인영 프로필 사진" width="619" height="1100" loading="lazy" decoding="async" />
+        <figcaption>
+          <strong>{SITE.owner}</strong>
+          <span>{SITE.school}</span>
+        </figcaption>
+      </figure>
     </div>
     <div class="story">
       {SITE.about.map((line) => <p>{line}</p>)}
@@ -137,6 +144,15 @@ const FLOATERS = ['AI Film', 'AX', 'Vibe Coding'];
           ))
         }
       </ol>
+      <ul class="shots">
+        {
+          SUMMIT_PHOTOS.map((photo) => (
+            <li>
+              <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" />
+            </li>
+          ))
+        }
+      </ul>
       <p class="more"><a class="arrow-link" href={SITE.portfolioPath}>경력 전체 보기 <span aria-hidden="true">→</span></a></p>
     </div>
   </section>
@@ -328,6 +344,32 @@ const FLOATERS = ['AI Film', 'AX', 'Vibe Coding'];
       gap: 48px;
       align-items: start;
     }
+  }
+
+  .portrait {
+    display: grid;
+    gap: 14px;
+    max-width: 300px;
+    margin: 18px 0 0;
+  }
+  .portrait img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 22%;
+    border-radius: var(--radius);
+    background: var(--tint);
+  }
+  .portrait figcaption {
+    display: grid;
+    gap: 2px;
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+  .portrait figcaption span {
+    color: var(--label-3);
   }
 
   .story {
@@ -616,6 +658,23 @@ const FLOATERS = ['AI Film', 'AX', 'Vibe Coding'];
     border-radius: 999px;
     background: var(--tint);
     color: var(--link);
+  }
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .shots img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 18px;
+    background: var(--tint);
   }
   .more {
     display: flex;
