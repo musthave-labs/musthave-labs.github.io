@@ -64,6 +64,7 @@ export const WORKS: readonly Work[] = [
   { title: '나는 생존자다', meta: 'Netflix · 다큐 · 2024', poster: poster('survivor.jpg') },
   { title: '히든페이스', meta: '영화 · 2024', poster: poster('hiddenface.jpg') },
   { title: '하이파이브', meta: '영화', poster: poster('hi5.jpg') },
+  { title: '6DAYS', meta: '콘서트 필름', poster: poster('sixdays.jpg') },
   { title: '철인왕후', meta: '드라마 · 2020', poster: poster('chulwang.jpg') },
   { title: '콜', meta: 'Netflix · 영화 · 2020', poster: poster('col.jpg') },
   { title: '힘을내요, 미스터 리', meta: '영화 · 2019', poster: poster('misteri.jpg') },
