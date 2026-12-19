@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import { SITE } from '../site';
 import { ACTIVITIES } from '../data/activities';
 import { BUILDS, FEATURED_FILM, SHIFTS } from '../data/work';
+import { STAGES, WORKS } from '../data/career';
 import { getVisibleResources } from '../lib/resources';
 
 const [latest] = await getVisibleResources();
@@ -84,6 +85,55 @@ const FLOATERS = ['AI Film', 'AX', 'Vibe Coding'];
         ))
       }
     </div>
+  </section>
+
+  <section class="band dark career" aria-labelledby="career">
+    <p class="label">Career</p>
+    <h2 id="career" class="display">VFX 현장에서 AI 스튜디오까지.</h2>
+    <p class="lead">옆으로 넘기면 시간 순서대로 이어집니다.</p>
+    <div class="track" tabindex="0" role="group" aria-label="경력 흐름. 옆으로 넘겨 보세요">
+      <ol class="axis">
+        {
+          STAGES.map((item) => (
+            <li>
+              <span class="pin">{item.when}</span>
+              <div class="stage">
+                <span class="place">{item.place}</span>
+                <strong>{item.role}</strong>
+                <ul>
+                  {item.points.map((point) => <li>{point}</li>)}
+                </ul>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+    <p class="more"><a class="arrow-link" href={`${SITE.portfolioPath}#career`}>경력 자세히 보기 <span aria-hidden="true">→</span></a></p>
+  </section>
+
+  <section aria-labelledby="works">
+    <div class="split">
+      <div>
+        <p class="label">Selected works</p>
+        <h2 id="works" class="display">참여한 상업 영화 · 드라마.</h2>
+      </div>
+      <p class="lead side">VFX 프로듀서 · PM · 코디네이터로 참여한 작품입니다. 드라마, 영화, 예능, 다큐를 넘나들었습니다.</p>
+    </div>
+    <div class="track posters" tabindex="0" role="group" aria-label="참여 작품. 옆으로 넘겨 보세요">
+      <ul class="reel">
+        {
+          WORKS.map((item) => (
+            <li>
+              <img src={item.poster} alt={`${item.title} 포스터`} width="500" height="750" loading="lazy" decoding="async" />
+              <strong>{item.title}</strong>
+              <span class="note">{item.meta}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <p class="more pad"><a class="arrow-link" href={`${SITE.portfolioPath}#projects`}>작품 전체 보기 <span aria-hidden="true">→</span></a></p>
   </section>
 
   <section class="split" aria-labelledby="recent">
@@ -506,6 +556,155 @@ const FLOATERS = ['AI Film', 'AX', 'Vibe Coding'];
       border-right: 1px solid var(--link);
       rotate: 45deg;
     }
+  }
+
+  /* 경력: 축을 따라 이어지는 유리 카드 */
+  .career {
+    background:
+      radial-gradient(60% 80% at 85% 0%, rgba(74, 222, 128, 0.2), transparent 70%),
+      radial-gradient(50% 70% at 0% 100%, rgba(45, 212, 191, 0.16), transparent 70%), #0e1712;
+    overflow: hidden;
+  }
+  .track {
+    margin: clamp(26px, 4vw, 40px) calc(clamp(22px, 5vw, 60px) * -1) 0;
+    padding: 6px clamp(22px, 5vw, 60px) 18px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: clamp(22px, 5vw, 60px);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .track::-webkit-scrollbar {
+    display: none;
+  }
+  .axis {
+    position: relative;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(224px, 66vw, 260px);
+    gap: 14px;
+    width: max-content;
+    min-width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  /* 시간 축 */
+  .axis::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 15px;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(241, 247, 242, 0.14), var(--link));
+  }
+  .axis > li {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 16px;
+    scroll-snap-align: start;
+  }
+  .axis > li:nth-child(even) .stage {
+    margin-top: 18px;
+  }
+  .pin {
+    justify-self: start;
+    padding: 5px 13px;
+    border-radius: 999px;
+    background: #b9f3cd;
+    color: #0b2415;
+    font-size: 0.75rem;
+    font-weight: 650;
+    letter-spacing: 0.03em;
+    font-variant-numeric: tabular-nums;
+  }
+  .axis > li:last-child .pin {
+    background: var(--link);
+  }
+  .stage {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.07);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+  }
+  .place {
+    color: var(--link);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .stage strong {
+    font-size: 1rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+  }
+  .stage ul {
+    display: grid;
+    gap: 6px;
+    margin: 6px 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--label-2);
+    font-size: 0.8125rem;
+    line-height: 1.55;
+  }
+
+  /* 작품 포스터 줄 */
+  .lead.side {
+    margin: 0;
+    align-self: end;
+  }
+  .posters {
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: calc(var(--gutter) + clamp(6px, 2vw, 24px));
+    scroll-padding-inline: calc(var(--gutter) + clamp(6px, 2vw, 24px));
+  }
+  .reel {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(132px, 17vw, 176px);
+    gap: 14px;
+    width: max-content;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .reel li {
+    display: grid;
+    gap: 3px;
+    scroll-snap-align: start;
+  }
+  .reel img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    margin-bottom: 8px;
+    border-radius: 16px;
+    background: var(--tint);
+    box-shadow: var(--card-shadow);
+  }
+  .reel strong {
+    font-size: 0.9375rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+  }
+  .reel .note {
+    font-size: 0.75rem;
+  }
+  .more.pad {
+    padding: 0 clamp(6px, 2vw, 24px);
   }
 
   /* 최근 활동: 줄 목록 */

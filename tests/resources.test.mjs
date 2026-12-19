@@ -110,3 +110,12 @@ test('글꼴은 프리텐다드를 사이트에서 직접 내려준다', () => {
   assert.match(all, /Pretendard Variable/);
   assert.doesNotMatch(all, /cdn\.jsdelivr|fonts\.googleapis/);
 });
+
+test('홈에 경력 흐름과 참여 상업 영화·드라마가 있다', () => {
+  const html = read('index.html');
+  for (const name of ['GIANTSTEP', 'eNgine visual wave', 'Road101', '무빙', '중증외상센터', '콘크리트 유토피아']) {
+    assert.ok(html.includes(name), `${name} 이(가) 홈에 없다`);
+  }
+  assert.match(html, /\/portfolio\/images\/moving\.jpg/);
+  assert.ok(html.indexOf('무빙') < html.indexOf('힘을내요'), '대표작이 먼저 나와야 한다');
+});
