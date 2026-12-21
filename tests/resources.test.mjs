@@ -183,4 +183,6 @@ test('포트폴리오 화면에서 첫 화면으로 돌아갈 수 있다', () =>
   const html = read('portfolio/index.html');
   assert.match(html, /<a class="nav-logo" href="\/"/);
   assert.equal(html.split('<a href="/">&larr; 첫 화면</a>').length - 1, 2);
+  assert.match(html, /<a class="back-btn" href="\/">/);
+  assert.doesNotMatch(html, /history\.back\(\)/);
 });
