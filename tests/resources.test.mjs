@@ -189,9 +189,15 @@ test('포트폴리오 화면에서 첫 화면으로 돌아갈 수 있다', () =>
 
 test('사내 포털은 회사 이름도 캡처도 없이 소개하고, 공개 가능한 것만 실었다고 밝힌다', () => {
   const html = read('index.html');
-  assert.match(html, /사내 포털 구축 사례/);
+  assert.match(html, /사내 포털 직접 구축/);
+  assert.doesNotMatch(html, /class="portal"|사내 포털 구축 사례/);
   assert.doesNotMatch(html, /portal-login/);
   assert.doesNotMatch(html, /mca|onrender/i);
   assert.match(html, /공개할 수 있는 곳만 적었습니다/);
   assert.match(html, /공개할 수 있는 사례만 소개합니다/);
+});
+
+test('포트폴리오 화면은 한글 단어 중간에서 줄을 바꾸지 않는다', () => {
+  const html = read('portfolio/index.html');
+  assert.match(html, /body \{\s*word-break: keep-all;/);
 });

@@ -38,7 +38,7 @@ export interface Tool {
 /** 직접 만들어 현장에서 쓰는 도구. 회사 이름·내부 화면은 싣지 않는다 */
 export const TOOLS: readonly Tool[] = [
   { name: 'A노트', kind: '회의 노트', detail: '녹음하고, 회의록 초안을 만들고, 쌓인 회의를 키워드 하나로 찾습니다.' },
-  { name: '그룹웨어', kind: '사내 포털', detail: '프로젝트 · 업무 · 주간 보고를 한 화면에서 운영합니다.' },
+  { name: '사내 포털 직접 구축', kind: '그룹웨어', detail: '프로젝트 · 업무 · 주간 보고를 한 화면에서 운영합니다.' },
   { name: 'Agent', kind: '업무 에이전트', detail: '반복 업무를 에이전트가 먼저 처리하고, 사람은 확인합니다.' },
 ];
 
