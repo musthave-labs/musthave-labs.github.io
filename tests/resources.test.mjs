@@ -178,3 +178,9 @@ test('하지 않은 코칭 고객사 이름은 어느 화면에도 없다', () =
   assert.doesNotMatch(read('index.html'), /두산모트롤/);
   assert.doesNotMatch(read('portfolio/index.html'), /두산모트롤/);
 });
+
+test('포트폴리오 화면에서 첫 화면으로 돌아갈 수 있다', () => {
+  const html = read('portfolio/index.html');
+  assert.match(html, /<a class="nav-logo" href="\/"/);
+  assert.equal(html.split('<a href="/">&larr; 첫 화면</a>').length - 1, 2);
+});

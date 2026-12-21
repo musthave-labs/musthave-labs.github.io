@@ -55,6 +55,7 @@
     }
 
     .nav-logo {
+      text-decoration: none;
       font-size: 1rem;
       font-weight: 800;
       letter-spacing: -0.02em;
@@ -834,8 +835,9 @@
 
 <!-- Nav -->
 <nav>
-  <div class="nav-logo">InYoung Ellen Choi</div>
+  <a class="nav-logo" href="/" aria-label="musthave.labs 첫 화면으로">InYoung Ellen Choi</a>
   <ul class="nav-links">
+    <li><a href="/">&larr; 첫 화면</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#career">Experience</a></li>
     <li><a href="#projects">Projects</a></li>
@@ -848,6 +850,7 @@
 </nav>
 
 <div class="mobile-menu" id="mobile-menu">
+  <a href="/">&larr; 첫 화면</a>
   <a href="#about" onclick="closeMobileMenu()">About</a>
   <a href="#career" onclick="closeMobileMenu()">Experience</a>
   <a href="#projects" onclick="closeMobileMenu()">Projects</a>
