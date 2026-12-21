@@ -63,6 +63,11 @@ const TALK = [
     }
   </ul>
 
+  <figure class="portal">
+    <img src="/images/portal-login.jpg" alt="직접 만든 사내 포털의 로그인 화면" width="1000" height="596" loading="lazy" decoding="async" />
+    <figcaption>직접 만들어 운영 중인 사내 포털의 첫 화면입니다. 회사 이름과 내부 화면은 공개하지 않습니다.</figcaption>
+  </figure>
+
   <div class="shift">
     <div class="heads" aria-hidden="true">
       <span>AS IS</span>
@@ -93,6 +98,7 @@ const TALK = [
     <ul>
       {AX_CLIENTS.map((name) => <li>{name}</li>)}
     </ul>
+    <p class="open">공개할 수 있는 곳만 적었습니다.</p>
   </div>
 </section>
 
@@ -358,6 +364,26 @@ const TALK = [
     margin: 4px 0 0;
     color: var(--label-2);
     font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+
+  .portal {
+    display: grid;
+    gap: 10px;
+    max-width: 34rem;
+    margin: clamp(16px, 3vw, 24px) 0 0;
+  }
+  .portal img {
+    width: 100%;
+    height: auto;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 22px;
+  }
+  .portal figcaption,
+  .open {
+    margin: 0;
+    color: var(--label-3);
+    font-size: 0.75rem;
     line-height: 1.6;
   }
 

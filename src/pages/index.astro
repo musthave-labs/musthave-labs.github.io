@@ -165,13 +165,14 @@ const FLOATERS = ['AI Film', 'AX', 'Vibe Coding'];
     <div>
       <p class="label">Vibe coding</p>
       <h2 id="made" class="display">반복 업무를 줄이는<br />도구를 만듭니다.</h2>
+      <p class="open">진행한 프로젝트 중 공개할 수 있는 사례만 소개합니다.</p>
     </div>
     <ul class="cards">
       {
         BUILDS.map((item) => (
           <li class="case">
             <a class="card" href={item.url} target="_blank" rel="noopener" data-press>
-              <img class="shot" src={item.shot} alt={`${item.name} 앱 첫 화면`} width={item.shotWidth} height={item.shotHeight} loading="lazy" decoding="async" />
+              <img class="app-shot" src={item.shot} alt={`${item.name} 앱 첫 화면`} width={item.shotWidth} height={item.shotHeight} loading="lazy" decoding="async" />
               <strong>{item.name}</strong>
               <span class="note">{item.detail}</span>
               <span class="flow">{item.flow}</span>
@@ -778,7 +779,13 @@ const FLOATERS = ['AI Film', 'AX', 'Vibe Coding'];
   .ask {
     justify-self: start;
   }
-  .shot {
+  .open {
+    margin: 12px 0 0;
+    color: var(--label-2);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+  .app-shot {
     width: 100%;
     height: auto;
     aspect-ratio: 4 / 3;
