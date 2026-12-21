@@ -65,7 +65,10 @@ const TALK = [
 
   <figure class="portal">
     <img src="/images/portal-login.jpg" alt="직접 만든 사내 포털의 로그인 화면" width="1000" height="596" loading="lazy" decoding="async" />
-    <figcaption>직접 만들어 운영 중인 사내 포털의 첫 화면입니다. 회사 이름과 내부 화면은 공개하지 않습니다.</figcaption>
+    <figcaption>
+      <strong>사내 포털 구축 사례</strong>
+      직접 만든 사내 포털의 첫 화면입니다. 프로젝트 · 업무 · 주간 보고를 한 화면에서 관리합니다. 회사 이름과 내부 화면은 공개하지 않습니다.
+    </figcaption>
   </figure>
 
   <div class="shift">
@@ -369,9 +372,23 @@ const TALK = [
 
   .portal {
     display: grid;
-    gap: 10px;
-    max-width: 34rem;
+    gap: 14px;
+    align-items: center;
     margin: clamp(16px, 3vw, 24px) 0 0;
+  }
+  @media (min-width: 48rem) {
+    .portal {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 28px;
+    }
+  }
+  .portal figcaption strong {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--label);
+    font-size: 1.125rem;
+    font-weight: 650;
+    letter-spacing: -0.02em;
   }
   .portal img {
     width: 100%;
@@ -379,7 +396,11 @@ const TALK = [
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 22px;
   }
-  .portal figcaption,
+  .portal figcaption {
+    color: var(--label-2);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
   .open {
     margin: 0;
     color: var(--label-3);
