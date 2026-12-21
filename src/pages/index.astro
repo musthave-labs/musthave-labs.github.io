@@ -3,12 +3,12 @@ import Base from '../layouts/Base.astro';
 import { SITE } from '../site';
 import { ACTIVITIES, SUMMIT_PHOTOS } from '../data/activities';
 import AxSection from '../components/AxSection.astro';
-import { BUILDS, FEATURED_FILM } from '../data/work';
+import { BUILDS, FEATURED_FILM, INQUIRIES } from '../data/work';
 import { STAGES, WORKS } from '../data/career';
 import { getVisibleResources } from '../lib/resources';
 
 const [latest] = await getVisibleResources();
-const VIBE_CODING = `${SITE.portfolioPath}#vibe-coding`;
+const inquiryHref = (subject: string): string => `${SITE.mailto}?subject=${encodeURIComponent(subject)}`;
 const FLOATERS = ['AI Film', 'AX', 'Vibe Coding'];
 ---
 
@@ -157,32 +157,41 @@ const FLOATERS = ['AI Film', 'AX', 'Vibe Coding'];
           ))
         }
       </ul>
-      <p class="more"><a class="arrow-link" href={SITE.portfolioPath}>경력 전체 보기 <span aria-hidden="true">→</span></a></p>
+      <p class="more"><a class="arrow-link" href={`${SITE.portfolioPath}#career`}>경력 전체 보기 <span aria-hidden="true">→</span></a></p>
     </div>
   </section>
 
   <section class="split" aria-labelledby="made">
     <div>
       <p class="label">Vibe coding</p>
-      <h2 id="made" class="display">코드를 몰라도<br />직접 만듭니다.</h2>
+      <h2 id="made" class="display">반복 업무를 줄이는<br />도구를 만듭니다.</h2>
     </div>
+    <div class="made">
     <ul class="cards">
       {
         BUILDS.map((item) => (
           <li>
-            <a class="card" href={VIBE_CODING} data-press>
+            <a class="card" href={item.url} target="_blank" rel="noopener" data-press>
               <strong>{item.name}</strong>
               <span class="note">{item.detail}</span>
+              <span class="flow">{item.flow}</span>
+              <span class="sr-only">(새 창에서 앱 열기)</span>
               <span class="go" aria-hidden="true">→</span>
             </a>
           </li>
         ))
       }
-      <li class="card ghost">
-        <strong>다음 프로젝트</strong>
-        <span class="note">만드는 대로 이곳에 올립니다.</span>
-      </li>
     </ul>
+    <div class="actions asks">
+      {
+        INQUIRIES.map((item) => (
+          <a class="btn glass" href={inquiryHref(item.subject)} data-press>
+            {item.label}
+          </a>
+        ))
+      }
+    </div>
+    </div>
   </section>
 
   <section class="band mint" aria-labelledby="contact">
@@ -760,17 +769,19 @@ const FLOATERS = ['AI Film', 'AX', 'Vibe Coding'];
     -webkit-tap-highlight-color: transparent;
   }
   .card strong {
+    padding-right: 40px;
     font-size: 1.125rem;
     font-weight: 650;
     letter-spacing: -0.02em;
   }
-  .card.ghost {
-    border: 1px dashed rgba(16, 35, 26, 0.22);
-    background: transparent;
-    box-shadow: none;
+  .made {
+    display: grid;
+    gap: 18px;
   }
-  .card.ghost strong {
+  .flow {
     color: var(--label-2);
+    font-size: 0.8125rem;
+    line-height: 1.5;
   }
   .go {
     position: absolute;

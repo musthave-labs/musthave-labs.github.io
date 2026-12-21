@@ -102,10 +102,25 @@ test('홈의 AX 소개는 에이전트화 · As Is → To Be 구조이고 A노�
   assert.match(html, /TO BE/);
 });
 
-test('홈 바이브코딩은 치킨집 앱만 소개한다', () => {
+test('홈 바이브코딩 카드는 포트폴리오를 거치지 않고 앱으로 바로 간다', () => {
   const html = read('index.html');
-  assert.match(html, /치킨집/);
-  assert.doesNotMatch(html, /Brand Content Studio/);
+  assert.match(html, /href="https:\/\/sajangnim-app\.netlify\.app\/"/);
+  assert.match(html, /href="https:\/\/brand-content-studio-app\.netlify\.app\/"/);
+  assert.doesNotMatch(html, /#vibe-coding/);
+  assert.doesNotMatch(html, /다음 프로젝트/);
+});
+
+test('홈 사례 아래에 문의 버튼이 둘로 나뉘어 있다', () => {
+  const html = read('index.html');
+  assert.match(html, /브랜드 콘텐츠 제작 문의/);
+  assert.match(html, /우리 회사 업무 자동화 문의/);
+});
+
+test('포트폴리오 화면은 바이브코딩을 반복하지 않고 새 주소를 공유 주소로 쓴다', () => {
+  const html = read('portfolio/index.html');
+  assert.doesNotMatch(html, /id="vibe-coding"/);
+  assert.doesNotMatch(html, /2neoyoung-ellen\.github\.io/);
+  assert.match(html, /제작 · 협업 · 강의 문의/);
 });
 
 test('글꼴은 프리텐다드를 사이트에서 직접 내려준다', () => {
