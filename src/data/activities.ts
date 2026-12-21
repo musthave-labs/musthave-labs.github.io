@@ -11,7 +11,7 @@ export const ACTIVITIES: readonly Activity[] = [
     when: '2026.12',
     kind: 'AX 코칭',
     title: '리더 대상 바이브코딩 1DAY (Claude Code) 코치',
-    detail: 'AX LABS 기업 교육 · 두산밥캣 · 두산모트롤 리더들의 실습을 코칭했습니다.',
+    detail: 'AX LABS 기업 교육 · 두산밥캣 리더들의 실습을 코칭했습니다.',
   },
   {
     when: '2026.11',

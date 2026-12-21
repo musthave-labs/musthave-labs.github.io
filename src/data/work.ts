@@ -47,7 +47,6 @@ export const AX_CLIENTS: readonly string[] = [
   '삼성SDS',
   '삼성에스코어',
   '두산밥캣',
-  '두산모트롤',
   '한화손해보험',
   'IBK기업은행',
   '한무컨벤션',

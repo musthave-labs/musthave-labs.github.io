@@ -173,3 +173,8 @@ test('프로필·서밋 사진과 원우회장이 홈에 나온다', () => {
   assert.match(home, /제65대 원우회장/);
   assert.match(read('portfolio/index.html'), /제65대 원우회장/);
 });
+
+test('하지 않은 코칭 고객사 이름은 어느 화면에도 없다', () => {
+  assert.doesNotMatch(read('index.html'), /두산모트롤/);
+  assert.doesNotMatch(read('portfolio/index.html'), /두산모트롤/);
+});
