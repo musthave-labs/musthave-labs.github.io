@@ -59,6 +59,10 @@ export interface Build {
   /** 입력 → 결과. 이미 공개한 설명에서만 가져온다 */
   readonly flow: string;
   readonly url: string;
+  /** 앱의 공개 첫 화면 캡처. 로그인 뒤 화면·샘플 가게 숫자는 싣지 않는다 */
+  readonly shot: string;
+  readonly shotWidth: number;
+  readonly shotHeight: number;
   /** 이 사례를 보고 보낼 문의. 버튼 글과 메일 제목 */
   readonly ask: string;
   readonly subject: string;
@@ -71,15 +75,10 @@ export const BUILDS: readonly Build[] = [
     detail: '치킨집 매출 · 매입 관리 앱',
     flow: '영수증 사진 → AI가 식재료 인식 → 매출 · 매입 정리',
     url: 'https://sajangnim-app.netlify.app/',
+    shot: '/images/sajangnim-app.jpg',
+    shotWidth: 746,
+    shotHeight: 800,
     ask: '우리 회사 업무 자동화 문의',
     subject: '업무 자동화 문의',
-  },
-  {
-    name: 'Brand Content Studio',
-    detail: 'AI 브랜드 콘텐츠 생성',
-    flow: '브랜드 URL → 카드뉴스 · 릴스 · LinkedIn 콘텐츠',
-    url: 'https://brand-content-studio-app.netlify.app/',
-    ask: '브랜드 콘텐츠 제작 문의',
-    subject: '브랜드 콘텐츠 제작 문의',
   },
 ];

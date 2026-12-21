@@ -102,20 +102,29 @@ test('홈의 AX 소개는 에이전트화 · As Is → To Be 구조이고 A노�
   assert.match(html, /TO BE/);
 });
 
-test('홈 바이브코딩 카드는 포트폴리오를 거치지 않고 앱으로 바로 간다', () => {
+test('홈 바이브코딩은 치킨집 앱만 소개하고 앱으로 바로 간다', () => {
   const html = read('index.html');
   assert.match(html, /href="https:\/\/sajangnim-app\.netlify\.app\/"/);
-  assert.match(html, /href="https:\/\/brand-content-studio-app\.netlify\.app\/"/);
+  assert.doesNotMatch(html, /Brand Content Studio/);
+  assert.doesNotMatch(html, /brand-content-studio-app/);
   assert.doesNotMatch(html, /다음 프로젝트/);
 });
 
-test('홈 문의 버튼은 사례 카드와 한 쌍이다', () => {
+test('홈 사례 카드는 앱 화면 캡처와 문의 버튼을 한 쌍으로 갖는다', () => {
   const html = read('index.html');
   const cases = html.split('class="case"').slice(1);
-  assert.equal(cases.length, 2);
-  assert.match(cases[0], /sajangnim-app[\s\S]*우리 회사 업무 자동화 문의/);
-  assert.doesNotMatch(cases[0], /브랜드 콘텐츠 제작 문의/);
-  assert.match(cases[1], /brand-content-studio-app[\s\S]*브랜드 콘텐츠 제작 문의/);
+  assert.equal(cases.length, 1);
+  assert.match(cases[0], /sajangnim-app\.netlify[\s\S]*우리 회사 업무 자동화 문의/);
+  assert.match(cases[0], /src="\/images\/sajangnim-app\.jpg"/);
+  assert.ok(existsSync(join(dist, 'images', 'sajangnim-app.jpg')));
+});
+
+test('포트폴리오 수치와 수상 문구는 확인된 항목만 쓴다', () => {
+  const html = read('portfolio/index.html');
+  assert.doesNotMatch(html, /30억/);
+  assert.doesNotMatch(html, /BIFF 2023 6관왕/);
+  assert.match(html, /KOCCA 정부 지원 사업 2024·2025 연속 수주/);
+  assert.match(html, /아시아콘텐츠어워즈 &amp; 글로벌OTT어워즈 6관왕/);
 });
 
 test('예전 #vibe-coding 공유 주소는 홈의 같은 칸으로 보낸다', () => {

@@ -171,6 +171,7 @@ const FLOATERS = ['AI Film', 'AX', 'Vibe Coding'];
         BUILDS.map((item) => (
           <li class="case">
             <a class="card" href={item.url} target="_blank" rel="noopener" data-press>
+              <img class="shot" src={item.shot} alt={`${item.name} 앱 첫 화면`} width={item.shotWidth} height={item.shotHeight} loading="lazy" decoding="async" />
               <strong>{item.name}</strong>
               <span class="note">{item.detail}</span>
               <span class="flow">{item.flow}</span>
@@ -776,6 +777,15 @@ const FLOATERS = ['AI Film', 'AX', 'Vibe Coding'];
   }
   .ask {
     justify-self: start;
+  }
+  .shot {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 14px;
+    margin-bottom: 6px;
   }
   .flow {
     color: var(--label-2);
