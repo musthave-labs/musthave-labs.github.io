@@ -187,10 +187,10 @@ test('포트폴리오 화면에서 첫 화면으로 돌아갈 수 있다', () =>
   assert.doesNotMatch(html, /history\.back\(\)/);
 });
 
-test('사내 포털은 회사 이름 없이 첫 화면 캡처만 싣고, 공개 가능한 것만 실었다고 밝힌다', () => {
+test('사내 포털은 회사 이름도 캡처도 없이 소개하고, 공개 가능한 것만 실었다고 밝힌다', () => {
   const html = read('index.html');
-  assert.match(html, /src="\/images\/portal-login\.jpg"/);
-  assert.ok(existsSync(join(dist, 'images', 'portal-login.jpg')));
+  assert.match(html, /사내 포털 구축 사례/);
+  assert.doesNotMatch(html, /portal-login/);
   assert.doesNotMatch(html, /mca|onrender/i);
   assert.match(html, /공개할 수 있는 곳만 적었습니다/);
   assert.match(html, /공개할 수 있는 사례만 소개합니다/);
