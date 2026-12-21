@@ -1470,7 +1470,7 @@
 
     <div class="fade">
       <p class="sec-label">Contact &amp; Lecture</p>
-      <h2 class="sec-title">강의 제안 및<br><span class="grad">연락하기</span></h2>
+      <h2 class="sec-title">제작 · 협업 ·<br><span class="grad">강의 문의</span></h2>
     </div>
 
     <div class="contact-grid fade">
@@ -1526,6 +1526,9 @@
 </footer>
 
 <script>
+  // 예전에 공유된 #vibe-coding 주소는 홈의 같은 칸으로 보낸다
+  if (location.hash === '#vibe-coding') location.replace('/#made');
+
   // Hamburger menu
   const hamburger = document.getElementById('hamburger');
   const mobileMenu = document.getElementById('mobile-menu');

@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { SITE } from '../site';
 import { ACTIVITIES, SUMMIT_PHOTOS } from '../data/activities';
 import AxSection from '../components/AxSection.astro';
-import { BUILDS, FEATURED_FILM, INQUIRIES } from '../data/work';
+import { BUILDS, FEATURED_FILM } from '../data/work';
 import { STAGES, WORKS } from '../data/career';
 import { getVisibleResources } from '../lib/resources';
 
@@ -166,11 +166,10 @@ const FLOATERS = ['AI Film', 'AX', 'Vibe Coding'];
       <p class="label">Vibe coding</p>
       <h2 id="made" class="display">반복 업무를 줄이는<br />도구를 만듭니다.</h2>
     </div>
-    <div class="made">
     <ul class="cards">
       {
         BUILDS.map((item) => (
-          <li>
+          <li class="case">
             <a class="card" href={item.url} target="_blank" rel="noopener" data-press>
               <strong>{item.name}</strong>
               <span class="note">{item.detail}</span>
@@ -178,20 +177,13 @@ const FLOATERS = ['AI Film', 'AX', 'Vibe Coding'];
               <span class="sr-only">(새 창에서 앱 열기)</span>
               <span class="go" aria-hidden="true">→</span>
             </a>
+            <a class="btn glass ask" href={inquiryHref(item.subject)} data-press>
+              {item.ask}
+            </a>
           </li>
         ))
       }
     </ul>
-    <div class="actions asks">
-      {
-        INQUIRIES.map((item) => (
-          <a class="btn glass" href={inquiryHref(item.subject)} data-press>
-            {item.label}
-          </a>
-        ))
-      }
-    </div>
-    </div>
   </section>
 
   <section class="band mint" aria-labelledby="contact">
@@ -774,9 +766,16 @@ const FLOATERS = ['AI Film', 'AX', 'Vibe Coding'];
     font-weight: 650;
     letter-spacing: -0.02em;
   }
-  .made {
+  .case {
     display: grid;
-    gap: 18px;
+    grid-template-rows: 1fr auto;
+    gap: 10px;
+  }
+  .case .card {
+    height: auto;
+  }
+  .ask {
+    justify-self: start;
   }
   .flow {
     color: var(--label-2);

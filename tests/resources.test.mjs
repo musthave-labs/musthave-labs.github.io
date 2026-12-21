@@ -106,14 +106,22 @@ test('홈 바이브코딩 카드는 포트폴리오를 거치지 않고 앱으�
   const html = read('index.html');
   assert.match(html, /href="https:\/\/sajangnim-app\.netlify\.app\/"/);
   assert.match(html, /href="https:\/\/brand-content-studio-app\.netlify\.app\/"/);
-  assert.doesNotMatch(html, /#vibe-coding/);
   assert.doesNotMatch(html, /다음 프로젝트/);
 });
 
-test('홈 사례 아래에 문의 버튼이 둘로 나뉘어 있다', () => {
+test('홈 문의 버튼은 사례 카드와 한 쌍이다', () => {
   const html = read('index.html');
-  assert.match(html, /브랜드 콘텐츠 제작 문의/);
-  assert.match(html, /우리 회사 업무 자동화 문의/);
+  const cases = html.split('class="case"').slice(1);
+  assert.equal(cases.length, 2);
+  assert.match(cases[0], /sajangnim-app[\s\S]*우리 회사 업무 자동화 문의/);
+  assert.doesNotMatch(cases[0], /브랜드 콘텐츠 제작 문의/);
+  assert.match(cases[1], /brand-content-studio-app[\s\S]*브랜드 콘텐츠 제작 문의/);
+});
+
+test('예전 #vibe-coding 공유 주소는 홈의 같은 칸으로 보낸다', () => {
+  const html = read('portfolio/index.html');
+  assert.match(html, /location\.hash === '#vibe-coding'\) location\.replace\('\/#made'\)/);
+  assert.match(read('index.html'), /id="made"/);
 });
 
 test('포트폴리오 화면은 바이브코딩을 반복하지 않고 새 주소를 공유 주소로 쓴다', () => {

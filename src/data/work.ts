@@ -59,31 +59,27 @@ export interface Build {
   /** 입력 → 결과. 이미 공개한 설명에서만 가져온다 */
   readonly flow: string;
   readonly url: string;
+  /** 이 사례를 보고 보낼 문의. 버튼 글과 메일 제목 */
+  readonly ask: string;
+  readonly subject: string;
 }
 
-/** 홈 "바이브코딩" 목록. 카드는 앱으로 바로 연결한다 */
+/** 홈 "바이브코딩" 목록. 카드는 앱으로 바로 연결하고, 문의 버튼은 사례와 한 쌍이다 */
 export const BUILDS: readonly Build[] = [
   {
     name: '사장님',
     detail: '치킨집 매출 · 매입 관리 앱',
     flow: '영수증 사진 → AI가 식재료 인식 → 매출 · 매입 정리',
     url: 'https://sajangnim-app.netlify.app/',
+    ask: '우리 회사 업무 자동화 문의',
+    subject: '업무 자동화 문의',
   },
   {
     name: 'Brand Content Studio',
     detail: 'AI 브랜드 콘텐츠 생성',
     flow: '브랜드 URL → 카드뉴스 · 릴스 · LinkedIn 콘텐츠',
     url: 'https://brand-content-studio-app.netlify.app/',
+    ask: '브랜드 콘텐츠 제작 문의',
+    subject: '브랜드 콘텐츠 제작 문의',
   },
-];
-
-export interface Inquiry {
-  readonly label: string;
-  readonly subject: string;
-}
-
-/** 사례 바로 아래 문의 버튼. 메일 제목만 다르다 */
-export const INQUIRIES: readonly Inquiry[] = [
-  { label: '브랜드 콘텐츠 제작 문의', subject: '브랜드 콘텐츠 제작 문의' },
-  { label: '우리 회사 업무 자동화 문의', subject: '업무 자동화 문의' },
 ];
